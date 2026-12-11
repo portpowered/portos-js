@@ -8,7 +8,7 @@ import { attribute, message, type CapabilityMessage } from '../runtime/capabilit
  *
  * Capability interface `air-quality-sensor@1.0`, namespace `port1/systems/zero/capability-interfaces/air-quality-sensor`.
  *
- * Configuration type: {@link M.AirQualitySensorConfiguration}.
+ * Configuration type: {@link M.AirQualitySensorInterfaceConfiguration}.
  */
 export const airQualitySensor = {
   NAME: 'air-quality-sensor',
@@ -90,7 +90,7 @@ export const alarm = {
  *
  * Capability interface `application-launcher@1.0`, namespace `port1/systems/zero/capability-interfaces/application-launcher`.
  *
- * Configuration type: {@link M.ApplicationLauncherConfiguration}.
+ * Configuration type: {@link M.ApplicationLauncherInterfaceConfiguration}.
  */
 export const applicationLauncher = {
   NAME: 'application-launcher',
@@ -219,7 +219,7 @@ export const authorization = {
  *
  * Capability interface `authorization-requirements@1.0`, namespace `port1/systems/zero/capability-interfaces/authorization-requirements`.
  *
- * Configuration type: {@link M.AuthorizationRequirementsConfiguration}.
+ * Configuration type: {@link M.AuthorizationRequirementsInterfaceConfiguration}.
  */
 export const authorizationRequirements = {
   NAME: 'authorization-requirements',
@@ -416,7 +416,7 @@ export const calendarProvider = {
  *
  * Capability interface `camera@1.0`, namespace `port1/systems/zero/capability-interfaces/camera`.
  *
- * Configuration type: {@link M.CameraConfiguration}.
+ * Configuration type: {@link M.CameraInterfaceConfiguration}.
  */
 export const camera = {
   NAME: 'camera',
@@ -613,7 +613,7 @@ export const channel = {
  *
  * Capability interface `cleaning-mode@1.0`, namespace `port1/systems/zero/capability-interfaces/cleaning-mode`.
  *
- * Configuration type: {@link M.CleaningModeConfiguration}.
+ * Configuration type: {@link M.CleaningModeInterfaceConfiguration}.
  */
 export const cleaningMode = {
   NAME: 'cleaning-mode',
@@ -834,7 +834,7 @@ export const contactsProvider = {
  *
  * Capability interface `content-launcher@1.0`, namespace `port1/systems/zero/capability-interfaces/content-launcher`.
  *
- * Configuration type: {@link M.ContentLauncherConfiguration}.
+ * Configuration type: {@link M.ContentLauncherInterfaceConfiguration}.
  */
 export const contentLauncher = {
   NAME: 'content-launcher',
@@ -1065,7 +1065,7 @@ export const endpointRegistry = {
  *
  * Capability interface `equalizer@1.0`, namespace `port1/systems/zero/capability-interfaces/equalizer`.
  *
- * Configuration type: {@link M.EqualizerConfiguration}.
+ * Configuration type: {@link M.EqualizerInterfaceConfiguration}.
  */
 export const equalizer = {
   NAME: 'equalizer',
@@ -1122,7 +1122,7 @@ export const equalizer = {
  *
  * Capability interface `event-detection-sensor@1.0`, namespace `port1/systems/zero/capability-interfaces/event-detection-sensor`.
  *
- * Configuration type: {@link M.EventDetectionSensorConfiguration}.
+ * Configuration type: {@link M.EventDetectionSensorInterfaceConfiguration}.
  */
 export const eventDetectionSensor = {
   NAME: 'event-detection-sensor',
@@ -1169,7 +1169,7 @@ export const extractorHood = {
  *
  * Capability interface `facial-expression@1.0`, namespace `port1/systems/zero/capability-interfaces/facial-expression`.
  *
- * Configuration type: {@link M.FacialExpressionConfiguration}.
+ * Configuration type: {@link M.FacialExpressionInterfaceConfiguration}.
  */
 export const facialExpression = {
   NAME: 'facial-expression',
@@ -1202,7 +1202,7 @@ export const facialExpression = {
  *
  * Capability interface `fan-control@1.0`, namespace `port1/systems/zero/capability-interfaces/fan-control`.
  *
- * Configuration type: {@link M.FanControlConfiguration}.
+ * Configuration type: {@link M.FanControlInterfaceConfiguration}.
  */
 export const fanControl = {
   NAME: 'fan-control',
@@ -1357,7 +1357,7 @@ export const flowSensor = {
  *
  * Capability interface `flows@1.0`, namespace `port1/systems/zero/capability-interfaces/flows`.
  *
- * Configuration type: {@link M.FlowsConfiguration}.
+ * Configuration type: {@link M.MessageInterfaceConfiguration}.
  */
 export const flows = {
   NAME: 'flows',
@@ -1436,7 +1436,7 @@ export const formaldehydeConcentrationSensor = {
  *
  * Capability interface `generative-ui@1.0`, namespace `port1/systems/zero/capability-interfaces/generative-ui`.
  *
- * Configuration type: {@link M.GenerativeUiConfiguration}.
+ * Configuration type: {@link M.GenerativeUiInterfaceConfiguration}.
  */
 export const generativeUi = {
   NAME: 'generative-ui',
@@ -1547,7 +1547,7 @@ export const imageGeneration = {
  *
  * Capability interface `input@1.0`, namespace `port1/systems/zero/capability-interfaces/input`.
  *
- * Configuration type: {@link M.InputConfiguration}.
+ * Configuration type: {@link M.InputInterfaceConfiguration}.
  */
 export const input = {
   NAME: 'input',
@@ -1589,7 +1589,7 @@ export const input = {
  *
  * Capability interface `keypad-input@1.0`, namespace `port1/systems/zero/capability-interfaces/keypad-input`.
  *
- * Configuration type: {@link M.KeypadInputConfiguration}.
+ * Configuration type: {@link M.KeypadInputInterfaceConfiguration}.
  */
 export const keypadInput = {
   NAME: 'keypad-input',
@@ -1796,7 +1796,7 @@ export const lock = {
  *
  * Capability interface `media-player@1.0`, namespace `port1/systems/zero/capability-interfaces/media-player`.
  *
- * Configuration type: {@link M.MediaPlayerConfiguration}.
+ * Configuration type: {@link M.MediaPlayerInterfaceConfiguration}.
  */
 export const mediaPlayer = {
   NAME: 'media-player',
@@ -2126,7 +2126,7 @@ export const mediaPlaylist = {
  *
  * Capability interface `media-queue@1.0`, namespace `port1/systems/zero/capability-interfaces/media-queue`.
  *
- * Configuration type: {@link M.MediaQueueConfiguration}.
+ * Configuration type: {@link M.MediaQueueInterfaceConfiguration}.
  */
 export const mediaQueue = {
   NAME: 'media-queue',
@@ -2171,7 +2171,7 @@ export const mediaQueue = {
  *
  * Capability interface `media-search@1.0`, namespace `port1/systems/zero/capability-interfaces/media-search`.
  *
- * Configuration type: {@link M.MediaSearchConfiguration}.
+ * Configuration type: {@link M.MediaSearchCapabilityInterfaceConfiguration}.
  */
 export const mediaSearch = {
   NAME: 'media-search',
@@ -2366,7 +2366,7 @@ export const notesProvider = {
  *
  * Capability interface `notification@1.0`, namespace `port1/systems/zero/capability-interfaces/notification`.
  *
- * Configuration type: {@link M.NotificationConfiguration}.
+ * Configuration type: {@link M.NotificationCapabilityInterfaceConfiguration}.
  */
 export const notification = {
   NAME: 'notification',
@@ -2522,7 +2522,7 @@ export const percentage = {
  *
  * Capability interface `pet-feeder@1.0`, namespace `port1/systems/zero/capability-interfaces/pet-feeder`.
  *
- * Configuration type: {@link M.PetFeederConfiguration}.
+ * Configuration type: {@link M.PetFeederInterfaceConfiguration}.
  */
 export const petFeeder = {
   NAME: 'pet-feeder',
@@ -2780,7 +2780,7 @@ export const pressureSensor = {
  *
  * Capability interface `printer@1.0`, namespace `port1/systems/zero/capability-interfaces/printer`.
  *
- * Configuration type: {@link M.PrinterConfiguration}.
+ * Configuration type: {@link M.PrinterInterfaceConfiguration}.
  */
 export const printer = {
   NAME: 'printer',
@@ -2840,7 +2840,7 @@ export const printer = {
  *
  * Capability interface `pump-configuration-and-control@1.0`, namespace `port1/systems/zero/capability-interfaces/pump-configuration-and-control`.
  *
- * Configuration type: {@link M.PumpConfigurationAndControlConfiguration}.
+ * Configuration type: {@link M.PumpConfigurationAndControlInterfaceConfiguration}.
  */
 export const pumpConfigurationAndControl = {
   NAME: 'pump-configuration-and-control',
@@ -3016,7 +3016,7 @@ export const remindersProvider = {
  *
  * Capability interface `remote-control@1.0`, namespace `port1/systems/zero/capability-interfaces/remote-control`.
  *
- * Configuration type: {@link M.RemoteControlConfiguration}.
+ * Configuration type: {@link M.RemoteControlInterfaceConfiguration}.
  */
 export const remoteControl = {
   NAME: 'remote-control',
@@ -3077,7 +3077,7 @@ export const remoteControl = {
  *
  * Capability interface `robotic-vacuum-cleaner@1.0`, namespace `port1/systems/zero/capability-interfaces/robotic-vacuum-cleaner`.
  *
- * Configuration type: {@link M.RoboticVacuumCleanerConfiguration}.
+ * Configuration type: {@link M.RoboticVacuumCleanerInterfaceConfiguration}.
  */
 export const roboticVacuumCleaner = {
   NAME: 'robotic-vacuum-cleaner',
@@ -3222,7 +3222,7 @@ export const routeDiscovery = {
  *
  * Capability interface `rtc-session@1.0`, namespace `port1/systems/zero/capability-interfaces/rtc-session`.
  *
- * Configuration type: {@link M.RtcSessionConfiguration}.
+ * Configuration type: {@link M.RtcSessionInterfaceConfiguration}.
  */
 export const rtcSession = {
   NAME: 'rtc-session',
@@ -3281,7 +3281,7 @@ export const rtcSession = {
  *
  * Capability interface `rtc-viewer@1.0`, namespace `port1/systems/zero/capability-interfaces/rtc-viewer`.
  *
- * Configuration type: {@link M.RtcViewerConfiguration}.
+ * Configuration type: {@link M.RtcViewerInterfaceConfiguration}.
  */
 export const rtcViewer = {
   NAME: 'rtc-viewer',
@@ -3457,7 +3457,7 @@ export const scene = {
  *
  * Capability interface `security-panel@1.0`, namespace `port1/systems/zero/capability-interfaces/security-panel`.
  *
- * Configuration type: {@link M.SecurityPanelConfiguration}.
+ * Configuration type: {@link M.SecurityPanelInterfaceConfiguration}.
  */
 export const securityPanel = {
   NAME: 'security-panel',
@@ -3535,7 +3535,7 @@ export const securityPanel = {
  *
  * Capability interface `security-pin@1.0`, namespace `port1/systems/zero/capability-interfaces/security-pin`.
  *
- * Configuration type: {@link M.SecurityPinConfiguration}.
+ * Configuration type: {@link M.SecurityPinInterfaceConfiguration}.
  */
 export const securityPin = {
   NAME: 'security-pin',
@@ -3681,7 +3681,7 @@ export const soilMoistureSensor = {
  *
  * Capability interface `spatial@1.0`, namespace `port1/systems/zero/capability-interfaces/spatial`.
  *
- * Configuration type: {@link M.SpatialConfiguration}.
+ * Configuration type: {@link M.SpatialInterfaceConfiguration}.
  */
 export const spatial = {
   NAME: 'spatial',
@@ -3803,7 +3803,7 @@ export const speechAudioGeneration = {
  *
  * Capability interface `speech-synthesizer@1.0`, namespace `port1/systems/zero/capability-interfaces/speech-synthesizer`.
  *
- * Configuration type: {@link M.SpeechSynthesizerConfiguration}.
+ * Configuration type: {@link M.SpeechSynthesizerInterfaceConfiguration}.
  */
 export const speechSynthesizer = {
   NAME: 'speech-synthesizer',
@@ -3966,7 +3966,7 @@ export const textStream = {
  *
  * Capability interface `thermostat@1.0`, namespace `port1/systems/zero/capability-interfaces/thermostat`.
  *
- * Configuration type: {@link M.ThermostatConfiguration}.
+ * Configuration type: {@link M.ThermostatInterfaceConfiguration}.
  */
 export const thermostat = {
   NAME: 'thermostat',
@@ -4059,7 +4059,7 @@ export const touchInput = {
  *
  * Capability interface `water-heater@1.0`, namespace `port1/systems/zero/capability-interfaces/water-heater`.
  *
- * Configuration type: {@link M.WaterHeaterConfiguration}.
+ * Configuration type: {@link M.WaterHeaterInterfaceConfiguration}.
  */
 export const waterHeater = {
   NAME: 'water-heater',
@@ -4179,7 +4179,7 @@ export const window = {
  *
  * Capability interface `window-covering@1.0`, namespace `port1/systems/zero/capability-interfaces/window-covering`.
  *
- * Configuration type: {@link M.WindowCoveringConfiguration}.
+ * Configuration type: {@link M.WindowCoveringInterfaceConfiguration}.
  */
 export const windowCovering = {
   NAME: 'window-covering',

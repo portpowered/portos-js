@@ -182,25 +182,6 @@ export const AirQualitySensorAirQualityIndexAttributeStandard = {
   PARTS_PER_MILLION_10: 'PARTS_PER_MILLION_10',
 } as const;
 
-/** Air quality reports the air-quality index measured by a device. Use the reading to understand conditions in a room and decide when to run ventilation or another automation. */
-export interface AirQualitySensorConfiguration {
-  /** Supported air quality standards */
-  supportedStandards?: AirQualitySensorConfigurationSupportedStandardsItem[];
-}
-
-/**
- * Air quality standard
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type AirQualitySensorConfigurationSupportedStandardsItem = 'AIR_QUALITY_INDEX' | 'PARTS_PER_MILLION_2_5' | 'PARTS_PER_MILLION_10' | (string & {});
-/** Known values of {@link AirQualitySensorConfigurationSupportedStandardsItem}. */
-export const AirQualitySensorConfigurationSupportedStandardsItem = {
-  AIR_QUALITY_INDEX: 'AIR_QUALITY_INDEX',
-  PARTS_PER_MILLION_2_5: 'PARTS_PER_MILLION_2_5',
-  PARTS_PER_MILLION_10: 'PARTS_PER_MILLION_10',
-} as const;
-
 /** The air quality index the device reports, with the standard the value is measured in. */
 export interface AirQualitySensorInterfaceAirQualityIndexAttribute {
   standard: AirQualityStandard;
@@ -635,12 +616,6 @@ export interface ApplicationLauncherApplicationListAttributeApplicationsItem {
   applicationId: string;
   /** Catalog vendor ID */
   catalogVendorId: number;
-}
-
-/** Application launchers start and stop applications on a connected device. Check the available applications and the current selection before choosing what to launch. */
-export interface ApplicationLauncherConfiguration {
-  /** Catalog vendor ID */
-  catalogVendorId?: number;
 }
 
 /** The application that is open on the device now, identified by its catalog vendor and application ID. */
@@ -1623,32 +1598,6 @@ export const AuthorizationInterfaceRefreshTokensMessageHeaderVersion = {
   '1.0': '1.0',
 } as const;
 
-/** Authorization requirements declare credentials needed by specific endpoint operations. Customers save, replace or remove their camera pattern in endpoint settings; encrypted endpoint state supplies it automatically to permitted camera requests. Query configuration status without retrieving the credential. Never ask for a pattern in chat or include it in RTC payloads. */
-export interface AuthorizationRequirementsConfiguration {
-  requirements: AuthorizationRequirementsConfigurationRequirementsItem[];
-}
-
-/** Server-owned authorization requirement for exact endpoint operations. Values are configured privately and never reported in endpoint state. */
-export interface AuthorizationRequirementsConfigurationRequirementsItem {
-  authorizationType: AuthorizationRequirementsConfigurationRequirementsItemAuthorizationType;
-  id: string;
-  operations: AuthorizationRequirementsConfigurationRequirementsItemOperationsItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type AuthorizationRequirementsConfigurationRequirementsItemAuthorizationType = 'ROBOROCK_PIN' | (string & {});
-/** Known values of {@link AuthorizationRequirementsConfigurationRequirementsItemAuthorizationType}. */
-export const AuthorizationRequirementsConfigurationRequirementsItemAuthorizationType = {
-  ROBOROCK_PIN: 'ROBOROCK_PIN',
-} as const;
-
-/** Exact interface messages covered by an endpoint authorization requirement. */
-export interface AuthorizationRequirementsConfigurationRequirementsItemOperationsItem {
-  interfaceName: string;
-  interfaceVersion: string;
-  messageNames: string[];
-}
-
 /** Redacted saved authorization status. Contains no pattern, PIN or ciphertext. */
 export interface AuthorizationRequirementsInterfaceAuthorizationStatusMessage {
   requirementId: string;
@@ -2536,57 +2485,6 @@ export const CalendarProviderInterfaceListEventsResponseMessageHeaderVersion = {
   '1.0': '1.0',
 } as const;
 
-/** Cameras provide streaming, event images, and camera controls. Start a stream, adjust pan and tilt when supported, or configure motion detection for the view you need. */
-export interface CameraConfiguration {
-  /** Directions supported by move-ptz, which turns the camera until stop-ptz, a time limit or the end of its range. */
-  supportedPtzMoveDirections?: CameraConfigurationSupportedPtzMoveDirectionsItem[];
-  /** Directions supported by step-ptz. The step has a provider-defined size and does not establish an absolute position or zoom. */
-  supportedPtzStepDirections?: CameraConfigurationSupportedPtzStepDirectionsItem[];
-  /** Supported streaming protocols */
-  supportedStreamingProtocols?: CameraConfigurationSupportedStreamingProtocolsItem[];
-  /**
-   * Whether the camera supports motion detection
-   * @defaultValue false
-   */
-  supportsMotionDetection?: boolean;
-  /**
-   * Whether the camera supports pan-tilt-zoom controls
-   * @defaultValue false
-   */
-  supportsPTZ?: boolean;
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type CameraConfigurationSupportedPtzMoveDirectionsItem = 'LEFT' | 'RIGHT' | 'UP' | 'DOWN' | (string & {});
-/** Known values of {@link CameraConfigurationSupportedPtzMoveDirectionsItem}. */
-export const CameraConfigurationSupportedPtzMoveDirectionsItem = {
-  LEFT: 'LEFT',
-  RIGHT: 'RIGHT',
-  UP: 'UP',
-  DOWN: 'DOWN',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type CameraConfigurationSupportedPtzStepDirectionsItem = 'LEFT' | 'RIGHT' | 'UP' | 'DOWN' | (string & {});
-/** Known values of {@link CameraConfigurationSupportedPtzStepDirectionsItem}. */
-export const CameraConfigurationSupportedPtzStepDirectionsItem = {
-  LEFT: 'LEFT',
-  RIGHT: 'RIGHT',
-  UP: 'UP',
-  DOWN: 'DOWN',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type CameraConfigurationSupportedStreamingProtocolsItem = 'RTSP' | 'HLS' | 'DASH' | 'WEBRTC' | 'OTHER' | (string & {});
-/** Known values of {@link CameraConfigurationSupportedStreamingProtocolsItem}. */
-export const CameraConfigurationSupportedStreamingProtocolsItem = {
-  RTSP: 'RTSP',
-  HLS: 'HLS',
-  DASH: 'DASH',
-  WEBRTC: 'WEBRTC',
-  OTHER: 'OTHER',
-} as const;
-
 export interface CameraInterfaceConfiguration {
   /** Directions supported by move-ptz, which turns the camera until stop-ptz, a time limit or the end of its range. */
   supportedPtzMoveDirections?: CameraInterfaceConfigurationSupportedPtzMoveDirectionsItem[];
@@ -3472,63 +3370,6 @@ export const CleaningModeCleaningModeAttributeValue = {
   CUSTOM: 'CUSTOM',
 } as const;
 
-/** Cleaning types, suction levels and water flows the robot supports, refreshed on every discovery. set-cleaning-mode values outside these lists are rejected before dispatch. */
-export interface CleaningModeConfiguration {
-  /** Supported cleaning types */
-  supportedModes: CleaningModeConfigurationSupportedModesItem[];
-  /** Supported suction levels */
-  supportedSuctionLevels?: CleaningModeConfigurationSupportedSuctionLevelsItem[];
-  /** Supported water flows */
-  supportedWaterFlows?: CleaningModeConfigurationSupportedWaterFlowsItem[];
-}
-
-/**
- * What a cleaning robot does: vacuum only, mop only, or both. CUSTOM is a vendor-specific setting that devices report but do not accept.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type CleaningModeConfigurationSupportedModesItem = 'VACUUM' | 'MOP' | 'VACUUM_AND_MOP' | 'CUSTOM' | (string & {});
-/** Known values of {@link CleaningModeConfigurationSupportedModesItem}. */
-export const CleaningModeConfigurationSupportedModesItem = {
-  VACUUM: 'VACUUM',
-  MOP: 'MOP',
-  VACUUM_AND_MOP: 'VACUUM_AND_MOP',
-  CUSTOM: 'CUSTOM',
-} as const;
-
-/**
- * Vacuum suction level, ordered from off to strongest. CUSTOM is a vendor-specific setting with no Port OS name (for example per-room settings); devices report it but do not accept it.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type CleaningModeConfigurationSupportedSuctionLevelsItem = 'OFF' | 'QUIET' | 'BALANCED' | 'TURBO' | 'MAX' | 'MAX_PLUS' | 'CUSTOM' | (string & {});
-/** Known values of {@link CleaningModeConfigurationSupportedSuctionLevelsItem}. */
-export const CleaningModeConfigurationSupportedSuctionLevelsItem = {
-  OFF: 'OFF',
-  QUIET: 'QUIET',
-  BALANCED: 'BALANCED',
-  TURBO: 'TURBO',
-  MAX: 'MAX',
-  MAX_PLUS: 'MAX_PLUS',
-  CUSTOM: 'CUSTOM',
-} as const;
-
-/**
- * Mop water flow level, ordered from off to highest. CUSTOM is a vendor-specific setting with no Port OS name (for example per-room settings); devices report it but do not accept it.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type CleaningModeConfigurationSupportedWaterFlowsItem = 'OFF' | 'LOW' | 'MEDIUM' | 'HIGH' | 'EXTREME' | 'CUSTOM' | (string & {});
-/** Known values of {@link CleaningModeConfigurationSupportedWaterFlowsItem}. */
-export const CleaningModeConfigurationSupportedWaterFlowsItem = {
-  OFF: 'OFF',
-  LOW: 'LOW',
-  MEDIUM: 'MEDIUM',
-  HIGH: 'HIGH',
-  EXTREME: 'EXTREME',
-  CUSTOM: 'CUSTOM',
-} as const;
-
 /** Current cleaning type. CUSTOM when the robot uses a native mode with no equivalent value. */
 export interface CleaningModeInterfaceCleaningModeAttribute {
   value: CleaningType;
@@ -4130,24 +3971,6 @@ export type ContactsProviderInterfaceListContactsResponseMessageHeaderVersion = 
 /** Known values of {@link ContactsProviderInterfaceListContactsResponseMessageHeaderVersion}. */
 export const ContactsProviderInterfaceListContactsResponseMessageHeaderVersion = {
   '1.0': '1.0',
-} as const;
-
-/** Content launchers open content or a URL on a connected device. Use them to send a selected item to a screen or start the content a customer asked for. */
-export interface ContentLauncherConfiguration {
-  /** Accept header for content requests */
-  acceptHeader?: string;
-  /** Supported streaming protocols */
-  supportedStreamingProtocols?: ContentLauncherConfigurationSupportedStreamingProtocolsItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type ContentLauncherConfigurationSupportedStreamingProtocolsItem = 'DASH' | 'HLS' | 'SMOOTH_STREAMING' | 'OTHER' | (string & {});
-/** Known values of {@link ContentLauncherConfigurationSupportedStreamingProtocolsItem}. */
-export const ContentLauncherConfigurationSupportedStreamingProtocolsItem = {
-  DASH: 'DASH',
-  HLS: 'HLS',
-  SMOOTH_STREAMING: 'SMOOTH_STREAMING',
-  OTHER: 'OTHER',
 } as const;
 
 export interface ContentLauncherInterfaceConfiguration {
@@ -6225,21 +6048,6 @@ export const EqualizerBandsAttributeValuesItemName = {
   TREBLE: 'TREBLE',
 } as const;
 
-/** Equalizers adjust audio bands and select an equalizer mode. Read the current bands and mode to keep an audio control in step with the device. */
-export interface EqualizerConfiguration {
-  supportedBands?: EqualizerConfigurationSupportedBandsItem[];
-  supportedModes?: string[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type EqualizerConfigurationSupportedBandsItem = 'BASS' | 'MIDRANGE' | 'TREBLE' | (string & {});
-/** Known values of {@link EqualizerConfigurationSupportedBandsItem}. */
-export const EqualizerConfigurationSupportedBandsItem = {
-  BASS: 'BASS',
-  MIDRANGE: 'MIDRANGE',
-  TREBLE: 'TREBLE',
-} as const;
-
 /** Raise or lower the gain of equalizer bands relative to their current values. */
 export interface EqualizerInterfaceAdjustBandsMessage {
   bands: EqualizerBandDelta[];
@@ -6619,26 +6427,6 @@ export const EvaluateAccessControlRuleResult = {
   DENY: 'DENY',
 } as const;
 
-/** Event detection sensors report human presence and emit person-detected events. Use them to give an automation context about activity in a monitored area. */
-export interface EventDetectionSensorConfiguration {
-  detectionMethods?: EventDetectionSensorConfigurationDetectionMethodsItem[];
-  supportedEvents?: EventDetectionSensorConfigurationSupportedEventsItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type EventDetectionSensorConfigurationDetectionMethodsItem = 'AUDIO' | 'VIDEO' | (string & {});
-/** Known values of {@link EventDetectionSensorConfigurationDetectionMethodsItem}. */
-export const EventDetectionSensorConfigurationDetectionMethodsItem = {
-  AUDIO: 'AUDIO',
-  VIDEO: 'VIDEO',
-} as const;
-
-/** A supported event detection category */
-export interface EventDetectionSensorConfigurationSupportedEventsItem {
-  category?: string;
-  subType?: string;
-}
-
 /** Whether the device detects a person, and the methods (audio or video) used to detect them. */
 export interface EventDetectionSensorHumanPresenceDetectionStateAttribute {
   detectionMethods?: EventDetectionSensorHumanPresenceDetectionStateAttributeDetectionMethodsItem[];
@@ -6766,29 +6554,6 @@ export interface ExtractorHoodInterfaceFanSpeedAttribute {
   /** Fan speed percentage (0-100) */
   value: number;
 }
-
-/** The expressions this device's face can show. The host refuses an expression this list omits. */
-export interface FacialExpressionConfiguration {
-  /** The expression values show-expression accepts on this device. */
-  supportedExpressions: FacialExpressionConfigurationSupportedExpressionsItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FacialExpressionConfigurationSupportedExpressionsItem = 'NEUTRAL' | 'HAPPY' | 'SAD' | 'ANGRY' | 'SURPRISED' | 'LAUGHING' | 'LOVE' | 'CONFUSED' | 'SLEEPY' | 'WINK' | 'THINKING' | (string & {});
-/** Known values of {@link FacialExpressionConfigurationSupportedExpressionsItem}. */
-export const FacialExpressionConfigurationSupportedExpressionsItem = {
-  NEUTRAL: 'NEUTRAL',
-  HAPPY: 'HAPPY',
-  SAD: 'SAD',
-  ANGRY: 'ANGRY',
-  SURPRISED: 'SURPRISED',
-  LAUGHING: 'LAUGHING',
-  LOVE: 'LOVE',
-  CONFUSED: 'CONFUSED',
-  SLEEPY: 'SLEEPY',
-  WINK: 'WINK',
-  THINKING: 'THINKING',
-} as const;
 
 /** The expression the device's face shows now. */
 export interface FacialExpressionExpressionAttribute {
@@ -6937,31 +6702,6 @@ export type FacialExpressionInterfaceShowExpressionMessageHeaderVersion = '1.0' 
 /** Known values of {@link FacialExpressionInterfaceShowExpressionMessageHeaderVersion}. */
 export const FacialExpressionInterfaceShowExpressionMessageHeaderVersion = {
   '1.0': '1.0',
-} as const;
-
-/** Fan control selects a fan mode and speed. Read the reported settings to check how a fan is running before changing them. */
-export interface FanControlConfiguration {
-  /** Supported fan modes */
-  supportedFanModes?: FanControlConfigurationSupportedFanModesItem[];
-  /** Supported fan speeds (0-100) */
-  supportedFanSpeeds?: number[];
-}
-
-/**
- * Fan mode
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type FanControlConfigurationSupportedFanModesItem = 'OFF' | 'LOW' | 'MEDIUM' | 'HIGH' | 'ON' | 'AUTO' | 'SMART' | (string & {});
-/** Known values of {@link FanControlConfigurationSupportedFanModesItem}. */
-export const FanControlConfigurationSupportedFanModesItem = {
-  OFF: 'OFF',
-  LOW: 'LOW',
-  MEDIUM: 'MEDIUM',
-  HIGH: 'HIGH',
-  ON: 'ON',
-  AUTO: 'AUTO',
-  SMART: 'SMART',
 } as const;
 
 /** The mode the fan is running in. */
@@ -7939,131 +7679,6 @@ export const FlowSupportedStatusesNodeItem = {
   TIMEOUT: 'TIMEOUT',
 } as const;
 
-/** Flows run automations that can be initiated, paused, resumed, or terminated. Follow completion and acknowledgement events to understand the progress of a run. */
-export interface FlowsConfiguration {
-  /**
-   * Whether checkpoints are enabled
-   * @defaultValue true
-   */
-  checkpointEnabled: boolean;
-  /**
-   * Default flow timeout in milliseconds
-   * @defaultValue 300000
-   */
-  defaultTimeout: number;
-  /**
-   * Maximum length for flow IDs
-   * @defaultValue 100
-   */
-  maxFlowIdLength: number;
-  /**
-   * Maximum length for node IDs
-   * @defaultValue 100
-   */
-  maxNodeIdLength: number;
-  /**
-   * Maximum flow timeout in milliseconds
-   * @defaultValue 86400000
-   */
-  maxTimeout: number;
-  /** Supported flow priorities */
-  supportedPriorities: FlowsConfigurationSupportedPrioritiesItem[];
-  /** Supported flow reason categories */
-  supportedReasons: FlowsConfigurationSupportedReasons;
-  /** Supported flow status categories */
-  supportedStatuses: FlowsConfigurationSupportedStatuses;
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedPrioritiesItem = 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedPrioritiesItem}. */
-export const FlowsConfigurationSupportedPrioritiesItem = {
-  LOW: 'LOW',
-  NORMAL: 'NORMAL',
-  HIGH: 'HIGH',
-  URGENT: 'URGENT',
-} as const;
-
-/** Supported flow reason categories */
-export interface FlowsConfigurationSupportedReasons {
-  /** Supported pause reasons */
-  pause: FlowsConfigurationSupportedReasonsPauseItem[];
-  /** Supported termination reasons */
-  termination: FlowsConfigurationSupportedReasonsTerminationItem[];
-  /** Supported unacknowledgment reasons */
-  unack: FlowsConfigurationSupportedReasonsUnackItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedReasonsPauseItem = 'USER_REQUEST' | 'RESOURCE_LIMIT' | 'WAITING' | 'MAINTENANCE' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedReasonsPauseItem}. */
-export const FlowsConfigurationSupportedReasonsPauseItem = {
-  USER_REQUEST: 'USER_REQUEST',
-  RESOURCE_LIMIT: 'RESOURCE_LIMIT',
-  WAITING: 'WAITING',
-  MAINTENANCE: 'MAINTENANCE',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedReasonsTerminationItem = 'USER_REQUEST' | 'ERROR' | 'TIMEOUT' | 'COMPLETION' | 'CANCELLATION' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedReasonsTerminationItem}. */
-export const FlowsConfigurationSupportedReasonsTerminationItem = {
-  USER_REQUEST: 'USER_REQUEST',
-  ERROR: 'ERROR',
-  TIMEOUT: 'TIMEOUT',
-  COMPLETION: 'COMPLETION',
-  CANCELLATION: 'CANCELLATION',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedReasonsUnackItem = 'TIMEOUT' | 'ERROR' | 'REJECTED' | 'DUPLICATE' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedReasonsUnackItem}. */
-export const FlowsConfigurationSupportedReasonsUnackItem = {
-  TIMEOUT: 'TIMEOUT',
-  ERROR: 'ERROR',
-  REJECTED: 'REJECTED',
-  DUPLICATE: 'DUPLICATE',
-} as const;
-
-/** Supported flow status categories */
-export interface FlowsConfigurationSupportedStatuses {
-  /** Supported acknowledgment statuses */
-  ack: FlowsConfigurationSupportedStatusesAckItem[];
-  /** Supported flow statuses */
-  flow: FlowsConfigurationSupportedStatusesFlowItem[];
-  /** Supported node statuses */
-  node: FlowsConfigurationSupportedStatusesNodeItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedStatusesAckItem = 'RECEIVED' | 'PROCESSED' | 'FAILED' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedStatusesAckItem}. */
-export const FlowsConfigurationSupportedStatusesAckItem = {
-  RECEIVED: 'RECEIVED',
-  PROCESSED: 'PROCESSED',
-  FAILED: 'FAILED',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedStatusesFlowItem = 'SUCCESS' | 'FAILURE' | 'CANCELLED' | 'TIMEOUT' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedStatusesFlowItem}. */
-export const FlowsConfigurationSupportedStatusesFlowItem = {
-  SUCCESS: 'SUCCESS',
-  FAILURE: 'FAILURE',
-  CANCELLED: 'CANCELLED',
-  TIMEOUT: 'TIMEOUT',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type FlowsConfigurationSupportedStatusesNodeItem = 'SUCCESS' | 'FAILURE' | 'SKIPPED' | 'TIMEOUT' | (string & {});
-/** Known values of {@link FlowsConfigurationSupportedStatusesNodeItem}. */
-export const FlowsConfigurationSupportedStatusesNodeItem = {
-  SUCCESS: 'SUCCESS',
-  FAILURE: 'FAILURE',
-  SKIPPED: 'SKIPPED',
-  TIMEOUT: 'TIMEOUT',
-} as const;
-
 /** Reports that a flow has finished, with its completion status, result and duration. */
 export interface FlowsInterfaceCompleteMessage {
   /** Total execution duration in milliseconds */
@@ -8771,50 +8386,6 @@ export interface GenerativeUiComponentDescriptor {
   /** How the TV renders the component, including which Port OS design tokens it uses. */
   rendering: string;
 }
-
-/** Generative UI shows an agent-written screen on a device, such as a cooking timer or a shopping list on a TV. Read the components and screen size first, show a surface, change it in place and close it; read it back to confirm what is on screen. */
-export interface GenerativeUiConfiguration {
-  /** The A2UI catalogs the device renders, for example the basic catalog, the Port OS TV catalog (which adds Timer) or the device's own catalog. createSurface names one of them. */
-  catalogIds: string[];
-  /** The A2UI version the device renders. Always 1.0. */
-  catalogVersion: string;
-  /** The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own). */
-  display: GenerativeUiConfigurationDisplay;
-  /** The most bytes of compact JSON one call's `a2ui` may carry. Port OS refuses a larger call before sending it. */
-  maxPayloadBytes: number;
-  /** Names of the components the device can render. */
-  supportedComponents: string[];
-}
-
-/** The screen a surface is drawn on: layout size in dp, density, safe-area inset and viewing distance (960 by 540 dp on a 1080p TV; an Echo Show reports its own). */
-export interface GenerativeUiConfigurationDisplay {
-  /** Pixels per dp. */
-  density: number;
-  /** Layout height in density-independent pixels after the TV scale. 540 on a 1080p TV. */
-  heightDp: number;
-  /** Height in pixels of the panel the app renders to. */
-  heightPx: number;
-  /** The overscan margin, in dp, that the renderer keeps clear on every edge. */
-  safeAreaInsetDp: number;
-  /** How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a counter-top screen read up close, such as an Echo Show. */
-  viewingDistance: GenerativeUiConfigurationDisplayViewingDistance;
-  /** Layout width in density-independent pixels after the TV scale. 960 on a 1080p TV. */
-  widthDp: number;
-  /** Width in pixels of the panel the app renders to. */
-  widthPx: number;
-}
-
-/**
- * How far the viewer sits. TEN_FOOT is a sofa: large text, sparse screens. ARM_LENGTH is a counter-top screen read up close, such as an Echo Show.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type GenerativeUiConfigurationDisplayViewingDistance = 'TEN_FOOT' | 'ARM_LENGTH' | (string & {});
-/** Known values of {@link GenerativeUiConfigurationDisplayViewingDistance}. */
-export const GenerativeUiConfigurationDisplayViewingDistance = {
-  TEN_FOOT: 'TEN_FOOT',
-  ARM_LENGTH: 'ARM_LENGTH',
-} as const;
 
 /** Creates the surface. `catalogId` is one of the catalogs the route lists in its `catalogIds` configuration. `components` must define `root`. */
 export interface GenerativeUiCreateSurface {
@@ -9545,41 +9116,6 @@ export interface InferenceNodeConfiguration {
   temperature?: number;
 }
 
-/** Input controls select or navigate between the inputs on a connected device. Read the current input to show which source is selected. */
-export interface InputConfiguration {
-  supportedInputs?: InputConfigurationSupportedInputsItem[];
-}
-
-/** A supported input source */
-export interface InputConfigurationSupportedInputsItem {
-  /** Input index */
-  index?: number;
-  /** Type of input connector */
-  inputType?: InputConfigurationSupportedInputsItemInputType;
-  name: string;
-}
-
-/**
- * Type of input connector
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type InputConfigurationSupportedInputsItemInputType = 'HDMI' | 'COMPOSITE' | 'COMPONENT' | 'SVIDEO' | 'VGA' | 'DVI' | 'USB' | 'BLUETOOTH' | 'WIFI' | 'ETHERNET' | 'OTHER' | (string & {});
-/** Known values of {@link InputConfigurationSupportedInputsItemInputType}. */
-export const InputConfigurationSupportedInputsItemInputType = {
-  HDMI: 'HDMI',
-  COMPOSITE: 'COMPOSITE',
-  COMPONENT: 'COMPONENT',
-  SVIDEO: 'SVIDEO',
-  VGA: 'VGA',
-  DVI: 'DVI',
-  USB: 'USB',
-  BLUETOOTH: 'BLUETOOTH',
-  WIFI: 'WIFI',
-  ETHERNET: 'ETHERNET',
-  OTHER: 'OTHER',
-} as const;
-
 /** The input the device is using now, by name and index. */
 export interface InputInputAttribute {
   /** Current input index */
@@ -9722,59 +9258,6 @@ export interface JsonWebKey {
 export interface JsonWebKeySet {
   keys?: JsonWebKey[];
 }
-
-/** Keypad input sends a key to a connected device. Use it to build remote controls that send individual button presses. */
-export interface KeypadInputConfiguration {
-  /** List of supported keys */
-  supportedKeys?: KeypadInputConfigurationSupportedKeysItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type KeypadInputConfigurationSupportedKeysItem = '0' | '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | 'UP' | 'DOWN' | 'LEFT' | 'RIGHT' | 'SELECT' | 'HOME' | 'BACK' | 'EXIT' | 'MENU' | 'INFO' | 'RED' | 'GREEN' | 'YELLOW' | 'BLUE' | 'CHANNEL_UP' | 'CHANNEL_DOWN' | 'VOLUME_UP' | 'VOLUME_DOWN' | 'MUTE' | 'PLAY' | 'PAUSE' | 'STOP' | 'FAST_FORWARD' | 'REWIND' | 'SKIP_FORWARD' | 'SKIP_BACKWARD' | 'RECORD' | 'RECORD_STOP' | 'POWER' | 'SLEEP' | 'WAKE' | (string & {});
-/** Known values of {@link KeypadInputConfigurationSupportedKeysItem}. */
-export const KeypadInputConfigurationSupportedKeysItem = {
-  '0': '0',
-  '1': '1',
-  '2': '2',
-  '3': '3',
-  '4': '4',
-  '5': '5',
-  '6': '6',
-  '7': '7',
-  '8': '8',
-  '9': '9',
-  UP: 'UP',
-  DOWN: 'DOWN',
-  LEFT: 'LEFT',
-  RIGHT: 'RIGHT',
-  SELECT: 'SELECT',
-  HOME: 'HOME',
-  BACK: 'BACK',
-  EXIT: 'EXIT',
-  MENU: 'MENU',
-  INFO: 'INFO',
-  RED: 'RED',
-  GREEN: 'GREEN',
-  YELLOW: 'YELLOW',
-  BLUE: 'BLUE',
-  CHANNEL_UP: 'CHANNEL_UP',
-  CHANNEL_DOWN: 'CHANNEL_DOWN',
-  VOLUME_UP: 'VOLUME_UP',
-  VOLUME_DOWN: 'VOLUME_DOWN',
-  MUTE: 'MUTE',
-  PLAY: 'PLAY',
-  PAUSE: 'PAUSE',
-  STOP: 'STOP',
-  FAST_FORWARD: 'FAST_FORWARD',
-  REWIND: 'REWIND',
-  SKIP_FORWARD: 'SKIP_FORWARD',
-  SKIP_BACKWARD: 'SKIP_BACKWARD',
-  RECORD: 'RECORD',
-  RECORD_STOP: 'RECORD_STOP',
-  POWER: 'POWER',
-  SLEEP: 'SLEEP',
-  WAKE: 'WAKE',
-} as const;
 
 export interface KeypadInputInterfaceConfiguration {
   /** List of supported keys */
@@ -10545,174 +10028,6 @@ export const MediaPlayerClipStatusAttributeValueStatus = {
   ERROR: 'ERROR',
   DISMISSED: 'DISMISSED',
   INTERRUPTED: 'INTERRUPTED',
-} as const;
-
-/** Media players select media by its Port OS media ID, play supplied audio or a URI, and control playback. Read playback state and use only the commands supported by the connected player. */
-export interface MediaPlayerConfiguration {
-  /** How play-audio plays. CLIP is an immediate finite clip that may interrupt or duck current content; QUEUE is controllable finite playback that replaces the current session. */
-  audioPlaybackMode?: MediaPlayerConfigurationAudioPlaybackMode;
-  /** Default service for an audio search. Must be in supportedAudioProviders. */
-  defaultAudioProvider?: MediaPlayerConfigurationSupportedAudioProvidersItem;
-  /** Default quality setting for media playback */
-  defaultQuality?: MediaPlayerConfigurationDefaultQuality;
-  /** Default service for a video search. Must be in supportedVideoProviders. */
-  defaultVideoProvider?: MediaPlayerConfigurationSupportedAudioProvidersItem;
-  /** Maximum encoded duration accepted by play-audio. Longer inputs are rejected without truncation. */
-  maxAudioDurationSeconds?: number;
-  /** Maximum number of items in a playlist */
-  maxPlaylistSize?: number;
-  /** Seek range in seconds */
-  seekRange?: MediaPlayerConfigurationSeekRange;
-  /** Audio MIME types accepted by play-audio. Advertise play-audio only when audio output is supported. */
-  supportedAudioMimeTypes?: string[];
-  /** Search-and-play audio services, not active subscriptions. */
-  supportedAudioProviders?: MediaPlayerConfigurationSupportedAudioProvidersItem[];
-  /** Formats the route accepts per command. FILE and LIVE_STREAM can differ; see supportedMediaResources and the per-command MIME type lists. */
-  supportedFormats?: MediaPlayerConfigurationSupportedFormatsItem[];
-  /** Image MIME types accepted by show-images and add-images. Advertise those messages only when the endpoint has a screen that shows them. */
-  supportedImageMimeTypes?: string[];
-  /** Accepted play-media URIs for this route only, not member or endpoint unions. */
-  supportedMediaResources?: MediaPlayerConfigurationSupportedMediaResourcesItem[];
-  supportedMediaTypes?: MediaPlayerConfigurationSupportedMediaTypesItem[];
-  /** Supported playback speeds (e.g., 0.5, 1.0, 1.5, 2.0) */
-  supportedPlaybackSpeeds?: number[];
-  supportedPlaybackStates?: MediaPlayerConfigurationSupportedPlaybackStatesItem[];
-  /** Source kinds play-uri accepts on this route. Omitted admits FILE only; an empty list admits none. LIVE_STREAM must be listed explicitly. */
-  supportedURISourceTypes?: MediaPlayerConfigurationSupportedURISourceTypesItem[];
-  /** Video MIME types accepted by play-video. Advertise play-video only when the endpoint has a screen that plays them. */
-  supportedVideoMimeTypes?: string[];
-  /** Search-and-play video services, not installed apps/subscriptions. */
-  supportedVideoProviders?: MediaPlayerConfigurationSupportedAudioProvidersItem[];
-  /** Whether the endpoint can play an audio URI. */
-  supportsPlayURI?: boolean;
-}
-
-/**
- * How play-audio plays. CLIP is an immediate finite clip that may interrupt or duck current content; QUEUE is controllable finite playback that replaces the current session.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type MediaPlayerConfigurationAudioPlaybackMode = 'CLIP' | 'QUEUE' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationAudioPlaybackMode}. */
-export const MediaPlayerConfigurationAudioPlaybackMode = {
-  CLIP: 'CLIP',
-  QUEUE: 'QUEUE',
-} as const;
-
-/**
- * Default quality setting for media playback
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type MediaPlayerConfigurationDefaultQuality = 'LOW' | 'MEDIUM' | 'HIGH' | 'LOSSLESS' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationDefaultQuality}. */
-export const MediaPlayerConfigurationDefaultQuality = {
-  LOW: 'LOW',
-  MEDIUM: 'MEDIUM',
-  HIGH: 'HIGH',
-  LOSSLESS: 'LOSSLESS',
-} as const;
-
-/** Range of measurement values (min and max) */
-export interface MediaPlayerConfigurationSeekRange {
-  /** Maximum measured value */
-  max: number;
-  /** Minimum measured value */
-  min: number;
-}
-
-/**
- * Media service identifier. A provider enum value does not imply that every endpoint supports that service; use the endpoint's advertised provider lists.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type MediaPlayerConfigurationSupportedAudioProvidersItem = 'SPOTIFY' | 'AMAZON_MUSIC' | 'APPLE_MUSIC' | 'AUDIBLE' | 'TUNE_IN' | 'PANDORA' | 'IHEART_RADIO' | 'SIRIUSXM' | 'DEEZER' | 'TIDAL' | 'YOUTUBE' | 'NETFLIX' | 'PRIME_VIDEO' | 'DAILYMOTION' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationSupportedAudioProvidersItem}. */
-export const MediaPlayerConfigurationSupportedAudioProvidersItem = {
-  SPOTIFY: 'SPOTIFY',
-  AMAZON_MUSIC: 'AMAZON_MUSIC',
-  APPLE_MUSIC: 'APPLE_MUSIC',
-  AUDIBLE: 'AUDIBLE',
-  TUNE_IN: 'TUNE_IN',
-  PANDORA: 'PANDORA',
-  IHEART_RADIO: 'IHEART_RADIO',
-  SIRIUSXM: 'SIRIUSXM',
-  DEEZER: 'DEEZER',
-  TIDAL: 'TIDAL',
-  YOUTUBE: 'YOUTUBE',
-  NETFLIX: 'NETFLIX',
-  PRIME_VIDEO: 'PRIME_VIDEO',
-  DAILYMOTION: 'DAILYMOTION',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type MediaPlayerConfigurationSupportedFormatsItem = 'MP3' | 'WAV' | 'FLAC' | 'AAC' | 'OGG' | 'MP4' | 'AVI' | 'MKV' | 'JPG' | 'PNG' | 'GIF' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationSupportedFormatsItem}. */
-export const MediaPlayerConfigurationSupportedFormatsItem = {
-  MP3: 'MP3',
-  WAV: 'WAV',
-  FLAC: 'FLAC',
-  AAC: 'AAC',
-  OGG: 'OGG',
-  MP4: 'MP4',
-  AVI: 'AVI',
-  MKV: 'MKV',
-  JPG: 'JPG',
-  PNG: 'PNG',
-  GIF: 'GIF',
-} as const;
-
-/** A provider, media type and resource-kind combination accepted by a control route. */
-export interface MediaPlayerConfigurationSupportedMediaResourcesItem {
-  mediaType: MediaPlayerConfigurationSupportedMediaResourcesItemMediaType;
-  provider: MediaPlayerConfigurationSupportedAudioProvidersItem;
-  resourceKinds: string[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type MediaPlayerConfigurationSupportedMediaResourcesItemMediaType = 'AUDIO' | 'VIDEO' | 'IMAGE' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationSupportedMediaResourcesItemMediaType}. */
-export const MediaPlayerConfigurationSupportedMediaResourcesItemMediaType = {
-  AUDIO: 'AUDIO',
-  VIDEO: 'VIDEO',
-  IMAGE: 'IMAGE',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type MediaPlayerConfigurationSupportedMediaTypesItem = 'AUDIO' | 'VIDEO' | 'IMAGE' | 'PLAYLIST' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationSupportedMediaTypesItem}. */
-export const MediaPlayerConfigurationSupportedMediaTypesItem = {
-  AUDIO: 'AUDIO',
-  VIDEO: 'VIDEO',
-  IMAGE: 'IMAGE',
-  PLAYLIST: 'PLAYLIST',
-} as const;
-
-/**
- * The current playback state
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type MediaPlayerConfigurationSupportedPlaybackStatesItem = 'PLAYING' | 'PAUSED' | 'STOPPED' | 'LOADING' | 'ERROR' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationSupportedPlaybackStatesItem}. */
-export const MediaPlayerConfigurationSupportedPlaybackStatesItem = {
-  PLAYING: 'PLAYING',
-  PAUSED: 'PAUSED',
-  STOPPED: 'STOPPED',
-  LOADING: 'LOADING',
-  ERROR: 'ERROR',
-} as const;
-
-/**
- * Transport source kind for play-uri. FILE is finite externally hosted audio; LIVE_STREAM is continuous live audio and needs explicit route support.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type MediaPlayerConfigurationSupportedURISourceTypesItem = 'FILE' | 'LIVE_STREAM' | (string & {});
-/** Known values of {@link MediaPlayerConfigurationSupportedURISourceTypesItem}. */
-export const MediaPlayerConfigurationSupportedURISourceTypesItem = {
-  FILE: 'FILE',
-  LIVE_STREAM: 'LIVE_STREAM',
 } as const;
 
 /** Currently selected media metadata. Report only metadata supplied by the media provider; omission means unknown, not an empty playback session. */
@@ -12688,57 +12003,6 @@ export const MediaProvider = {
   DAILYMOTION: 'DAILYMOTION',
 } as const;
 
-/** Active audio queue controls on one playback route. Saved playlists use media-playlist. Advertise only implemented messages; a read may return a provider-limited window. */
-export interface MediaQueueConfiguration {
-  /** Maximum ordered items accepted by play-queue in one request. */
-  maxItemsPerPlay?: number;
-  /** Whether add-to-queue requires queueVersion copied from a fresh get-queue result to reject concurrent edits. */
-  requiresQueueVersion?: boolean;
-  /** Exact media identities accepted by this route's queue controls. */
-  supportedMediaResources?: MediaQueueConfigurationSupportedMediaResourcesItem[];
-}
-
-/** A provider, media type and resource-kind combination accepted by a control route. */
-export interface MediaQueueConfigurationSupportedMediaResourcesItem {
-  mediaType: MediaQueueConfigurationSupportedMediaResourcesItemMediaType;
-  /** Media service identifier. A provider enum value does not imply that every endpoint supports that service; use the endpoint's advertised provider lists. */
-  provider: MediaQueueConfigurationSupportedMediaResourcesItemProvider;
-  resourceKinds: string[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type MediaQueueConfigurationSupportedMediaResourcesItemMediaType = 'AUDIO' | 'VIDEO' | 'IMAGE' | (string & {});
-/** Known values of {@link MediaQueueConfigurationSupportedMediaResourcesItemMediaType}. */
-export const MediaQueueConfigurationSupportedMediaResourcesItemMediaType = {
-  AUDIO: 'AUDIO',
-  VIDEO: 'VIDEO',
-  IMAGE: 'IMAGE',
-} as const;
-
-/**
- * Media service identifier. A provider enum value does not imply that every endpoint supports that service; use the endpoint's advertised provider lists.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type MediaQueueConfigurationSupportedMediaResourcesItemProvider = 'SPOTIFY' | 'AMAZON_MUSIC' | 'APPLE_MUSIC' | 'AUDIBLE' | 'TUNE_IN' | 'PANDORA' | 'IHEART_RADIO' | 'SIRIUSXM' | 'DEEZER' | 'TIDAL' | 'YOUTUBE' | 'NETFLIX' | 'PRIME_VIDEO' | 'DAILYMOTION' | (string & {});
-/** Known values of {@link MediaQueueConfigurationSupportedMediaResourcesItemProvider}. */
-export const MediaQueueConfigurationSupportedMediaResourcesItemProvider = {
-  SPOTIFY: 'SPOTIFY',
-  AMAZON_MUSIC: 'AMAZON_MUSIC',
-  APPLE_MUSIC: 'APPLE_MUSIC',
-  AUDIBLE: 'AUDIBLE',
-  TUNE_IN: 'TUNE_IN',
-  PANDORA: 'PANDORA',
-  IHEART_RADIO: 'IHEART_RADIO',
-  SIRIUSXM: 'SIRIUSXM',
-  DEEZER: 'DEEZER',
-  TIDAL: 'TIDAL',
-  YOUTUBE: 'YOUTUBE',
-  NETFLIX: 'NETFLIX',
-  PRIME_VIDEO: 'PRIME_VIDEO',
-  DAILYMOTION: 'DAILYMOTION',
-} as const;
-
 /** Append one audio item to the active queue on the addressed playback route without restarting playback. Repeated requests add duplicates. */
 export interface MediaQueueInterfaceAddToQueueMessage {
   mediaId: MediaId;
@@ -12969,49 +12233,6 @@ export const MediaSearchCapabilityInterfaceConfigurationSupportedProvidersItem =
 export type MediaSearchCapabilityInterfaceConfigurationSupportedSearchTypesItem = 'TRACK' | 'ALBUM' | 'ARTIST' | 'PLAYLIST' | 'GENRE' | 'YEAR' | 'SHOW' | 'EPISODE' | (string & {});
 /** Known values of {@link MediaSearchCapabilityInterfaceConfigurationSupportedSearchTypesItem}. */
 export const MediaSearchCapabilityInterfaceConfigurationSupportedSearchTypesItem = {
-  TRACK: 'TRACK',
-  ALBUM: 'ALBUM',
-  ARTIST: 'ARTIST',
-  PLAYLIST: 'PLAYLIST',
-  GENRE: 'GENRE',
-  YEAR: 'YEAR',
-  SHOW: 'SHOW',
-  EPISODE: 'EPISODE',
-} as const;
-
-/** Media search requests content matching a search and returns audio media results. Use it to find an item before asking a player to play it. */
-export interface MediaSearchConfiguration {
-  /**
-   * Maximum number of search results to return
-   * @defaultValue 50
-   */
-  maxResults: number;
-  /**
-   * Timeout for search operations in milliseconds
-   * @defaultValue 10000
-   */
-  searchTimeoutMs: number;
-  /** List of supported media providers */
-  supportedProviders: MediaSearchConfigurationSupportedProvidersItem[];
-  /** List of supported search types, in upper case. The search-media type field takes the same kind in lower case (TRACK means send track). */
-  supportedSearchTypes: MediaSearchConfigurationSupportedSearchTypesItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type MediaSearchConfigurationSupportedProvidersItem = 'SPOTIFY' | 'YOUTUBE' | 'APPLE_MUSIC' | 'LOCAL' | 'ALL' | (string & {});
-/** Known values of {@link MediaSearchConfigurationSupportedProvidersItem}. */
-export const MediaSearchConfigurationSupportedProvidersItem = {
-  SPOTIFY: 'SPOTIFY',
-  YOUTUBE: 'YOUTUBE',
-  APPLE_MUSIC: 'APPLE_MUSIC',
-  LOCAL: 'LOCAL',
-  ALL: 'ALL',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type MediaSearchConfigurationSupportedSearchTypesItem = 'TRACK' | 'ALBUM' | 'ARTIST' | 'PLAYLIST' | 'GENRE' | 'YEAR' | 'SHOW' | 'EPISODE' | (string & {});
-/** Known values of {@link MediaSearchConfigurationSupportedSearchTypesItem}. */
-export const MediaSearchConfigurationSupportedSearchTypesItem = {
   TRACK: 'TRACK',
   ALBUM: 'ALBUM',
   ARTIST: 'ARTIST',
@@ -14313,52 +13534,6 @@ export interface NotificationConditions {
   timeWindow?: NotificationTimeWindow;
 }
 
-/** Notifications can be triggered immediately or scheduled. Follow notification events to connect the delivery flow to the rest of an integration. */
-export interface NotificationConfiguration {
-  /**
-   * Default priority for notifications
-   * @defaultValue 'NORMAL'
-   */
-  defaultPriority: NotificationConfigurationDefaultPriority;
-  /**
-   * Maximum length of notification body text
-   * @defaultValue 2000
-   */
-  maxBodyLength: number;
-  /**
-   * Maximum length of notification titles
-   * @defaultValue 200
-   */
-  maxTitleLength: number;
-  /** Supported notification channels */
-  supportedChannels: NotificationConfigurationSupportedChannelsItem[];
-}
-
-/**
- * Default priority for notifications
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type NotificationConfigurationDefaultPriority = 'LOW' | 'NORMAL' | 'HIGH' | 'URGENT' | (string & {});
-/** Known values of {@link NotificationConfigurationDefaultPriority}. */
-export const NotificationConfigurationDefaultPriority = {
-  LOW: 'LOW',
-  NORMAL: 'NORMAL',
-  HIGH: 'HIGH',
-  URGENT: 'URGENT',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type NotificationConfigurationSupportedChannelsItem = 'PUSH' | 'EMAIL' | 'SMS' | 'IN_APP' | 'WEBHOOK' | (string & {});
-/** Known values of {@link NotificationConfigurationSupportedChannelsItem}. */
-export const NotificationConfigurationSupportedChannelsItem = {
-  PUSH: 'PUSH',
-  EMAIL: 'EMAIL',
-  SMS: 'SMS',
-  IN_APP: 'IN_APP',
-  WEBHOOK: 'WEBHOOK',
-} as const;
-
 /** A notification delivered to target users, with its title, body, priority and delivery channels. */
 export interface NotificationInterfaceNotificationMessage {
   /** Notification body text */
@@ -15418,23 +14593,6 @@ export interface PetFeederCallRepetitionsAttribute {
   /** Voice prompt plays per feeding (0-10). */
   value: number;
 }
-
-/** Pet feeders accept a command to trigger a feed. Use the command to start a feeding action from an interface or automation. */
-export interface PetFeederConfiguration {
-  /** Units trigger-feed accepts on this feeder. Omitted means every unit. */
-  supportedUnits?: PetFeederConfigurationSupportedUnitsItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type PetFeederConfigurationSupportedUnitsItem = 'PORTIONS' | 'CUPS' | 'GRAMS' | 'POUNDS' | 'OUNCES' | (string & {});
-/** Known values of {@link PetFeederConfigurationSupportedUnitsItem}. */
-export const PetFeederConfigurationSupportedUnitsItem = {
-  PORTIONS: 'PORTIONS',
-  CUPS: 'CUPS',
-  GRAMS: 'GRAMS',
-  POUNDS: 'POUNDS',
-  OUNCES: 'OUNCES',
-} as const;
 
 /** Whether the feeder is dispensing food now. */
 export interface PetFeederFeedStateAttribute {
@@ -16754,44 +15912,6 @@ export const PrintableDocumentMimeType = {
   'application/pdf': 'application/pdf',
 } as const;
 
-/** Printers print an image and answer with the print job. Read the route configuration for the paper sizes, sides and color modes it accepts, read the job to confirm it printed, cancel it if needed, and read printer-state and supplies to see why a printer stopped or what is running low. */
-export interface PrinterConfiguration {
-  /** The colorMode values this printer accepts. A monochrome printer lists only MONOCHROME. */
-  supportedColorModes?: PrinterConfigurationSupportedColorModesItem[];
-  /** The document MIME types this printer prints, such as image/jpeg and image/png. */
-  supportedDocumentTypes?: PrinterConfigurationSupportedDocumentTypesItem[];
-  /** The paper sizes loaded or selectable on this printer, as PWG 5101.1 self-describing media names such as iso_a4_210x297mm or na_letter_8.5x11in. */
-  supportedMedia?: string[];
-  /** The sides values this printer accepts. A printer without duplex lists only ONE_SIDED. */
-  supportedSides?: PrinterConfigurationSupportedSidesItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type PrinterConfigurationSupportedColorModesItem = 'COLOR' | 'MONOCHROME' | (string & {});
-/** Known values of {@link PrinterConfigurationSupportedColorModesItem}. */
-export const PrinterConfigurationSupportedColorModesItem = {
-  COLOR: 'COLOR',
-  MONOCHROME: 'MONOCHROME',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type PrinterConfigurationSupportedDocumentTypesItem = 'image/jpeg' | 'image/png' | 'application/pdf' | (string & {});
-/** Known values of {@link PrinterConfigurationSupportedDocumentTypesItem}. */
-export const PrinterConfigurationSupportedDocumentTypesItem = {
-  'image/jpeg': 'image/jpeg',
-  'image/png': 'image/png',
-  'application/pdf': 'application/pdf',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type PrinterConfigurationSupportedSidesItem = 'ONE_SIDED' | 'TWO_SIDED_LONG_EDGE' | 'TWO_SIDED_SHORT_EDGE' | (string & {});
-/** Known values of {@link PrinterConfigurationSupportedSidesItem}. */
-export const PrinterConfigurationSupportedSidesItem = {
-  ONE_SIDED: 'ONE_SIDED',
-  TWO_SIDED_LONG_EDGE: 'TWO_SIDED_LONG_EDGE',
-  TWO_SIDED_SHORT_EDGE: 'TWO_SIDED_SHORT_EDGE',
-} as const;
-
 /** Cancel a print job that has not finished. Pages already printed stay printed. */
 export interface PrinterInterfaceCancelJobMessage {
   jobId: PrintJobId;
@@ -17426,26 +16546,6 @@ export interface PumpConfigurationAndControlCapacityAttribute {
   /** Pump capacity */
   value: number;
 }
-
-/** Pump controls set a pump mode and speed. Read its capacity, mode, and status to keep a control interface in step with the pump. */
-export interface PumpConfigurationAndControlConfiguration {
-  /** Supported pump modes */
-  supportedPumpModes?: PumpConfigurationAndControlConfigurationSupportedPumpModesItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type PumpConfigurationAndControlConfigurationSupportedPumpModesItem = 'STANDARD' | 'CONSTANT_SPEED' | 'CONSTANT_PRESSURE' | 'PROPORTIONAL_PRESSURE' | 'CONSTANT_FLOW' | 'PROPORTIONAL_FLOW' | 'CONSTANT_TEMPERATURE' | 'AUTOMATIC' | (string & {});
-/** Known values of {@link PumpConfigurationAndControlConfigurationSupportedPumpModesItem}. */
-export const PumpConfigurationAndControlConfigurationSupportedPumpModesItem = {
-  STANDARD: 'STANDARD',
-  CONSTANT_SPEED: 'CONSTANT_SPEED',
-  CONSTANT_PRESSURE: 'CONSTANT_PRESSURE',
-  PROPORTIONAL_PRESSURE: 'PROPORTIONAL_PRESSURE',
-  CONSTANT_FLOW: 'CONSTANT_FLOW',
-  PROPORTIONAL_FLOW: 'PROPORTIONAL_FLOW',
-  CONSTANT_TEMPERATURE: 'CONSTANT_TEMPERATURE',
-  AUTOMATIC: 'AUTOMATIC',
-} as const;
 
 /** The pump's capacity. */
 export interface PumpConfigurationAndControlInterfaceCapacityAttribute {
@@ -18568,24 +17668,6 @@ export const RemindersProviderInterfaceUpdateReminderResponseMessageHeaderVersio
   '1.0': '1.0',
 } as const;
 
-/** Remote control starts and ends control sessions and sends movement instructions. Use velocity, turning, and duration fields to request movement from a connected device. */
-export interface RemoteControlConfiguration {
-  /** Granularity of move durations in milliseconds. A move duration must be a whole multiple of it. */
-  durationIncrement?: number;
-  /** Longest accepted move duration in milliseconds. */
-  maxDuration?: number;
-  /** Highest accepted move omega in radians per second. Positive values turn left (counter-clockwise seen from above). */
-  maxOmega?: number;
-  /** Highest accepted move velocity in metres per second. */
-  maxVelocity?: number;
-  /** Shortest accepted move duration in milliseconds. */
-  minDuration?: number;
-  /** Lowest accepted move omega in radians per second. Negative values turn right (clockwise seen from above). */
-  minOmega?: number;
-  /** Lowest accepted move velocity in metres per second. Negative values reverse. */
-  minVelocity?: number;
-}
-
 /** Movement bounds the device accepts in move messages, refreshed on every discovery. A move outside these bounds is rejected with a value-out-of-range error before the device is commanded. */
 export interface RemoteControlInterfaceConfiguration {
   /** Granularity of move durations in milliseconds. A move duration must be a whole multiple of it. */
@@ -18941,42 +18023,6 @@ export interface RoboticVacuumCleanerCleaningModeAttribute {
 export type RoboticVacuumCleanerCleaningModeAttributeValue = 'AUTO' | 'SPOT' | 'EDGE' | 'SINGLE_ROOM' | 'CUSTOM' | (string & {});
 /** Known values of {@link RoboticVacuumCleanerCleaningModeAttributeValue}. */
 export const RoboticVacuumCleanerCleaningModeAttributeValue = {
-  AUTO: 'AUTO',
-  SPOT: 'SPOT',
-  EDGE: 'EDGE',
-  SINGLE_ROOM: 'SINGLE_ROOM',
-  CUSTOM: 'CUSTOM',
-} as const;
-
-/** Robotic vacuum cleaners start, pause, stop, and return to their dock. Set a cleaning mode and read the reported mode and operational state to follow a cleaning session. */
-export interface RoboticVacuumCleanerConfiguration {
-  /** Supported cleaning modes */
-  supportedCleaningModes?: RoboticVacuumCleanerConfigurationSupportedCleaningModesItem[];
-  /**
-   * Whether clean-room accepts more than one room in one request. When false, more than one groupId is rejected with MULTI_ROOM_UNSUPPORTED before dispatch.
-   * @defaultValue false
-   */
-  supportsMultiRoomCleaning?: boolean;
-  /**
-   * Whether the vacuum accepts clean-room for rooms it declares CAN_CONTROL on. Vacuums that omit it do not advertise clean-room.
-   * @defaultValue false
-   */
-  supportsRoomCleaning?: boolean;
-  /**
-   * Whether the vacuum supports scheduling
-   * @defaultValue false
-   */
-  supportsScheduling?: boolean;
-}
-
-/**
- * Robot vacuum cleaning mode
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type RoboticVacuumCleanerConfigurationSupportedCleaningModesItem = 'AUTO' | 'SPOT' | 'EDGE' | 'SINGLE_ROOM' | 'CUSTOM' | (string & {});
-/** Known values of {@link RoboticVacuumCleanerConfigurationSupportedCleaningModesItem}. */
-export const RoboticVacuumCleanerConfigurationSupportedCleaningModesItem = {
   AUTO: 'AUTO',
   SPOT: 'SPOT',
   EDGE: 'EDGE',
@@ -19759,117 +18805,6 @@ export interface RtcSessionAuthorizationRequirement {
   type: string;
 }
 
-/** RTC sessions initiate a connection using an offer and return an answer for the session. Follow disconnection events and close the session when the connection is no longer needed. */
-export interface RtcSessionConfiguration {
-  /** Data channels the browser creates after media transceivers, using the standard RTCDataChannelInit options. Omitted means no data channels. */
-  dataChannels?: RtcSessionConfigurationDataChannelsItem[];
-  /** Whether the endpoint expects a full offer up front or supports trickle ICE. */
-  iceMode?: RtcSessionConfigurationIceMode;
-  /** Optional public STUN servers for the browser's RTCIceServer interface. Omitted or empty means none. TURN and credentials are excluded. */
-  iceServers?: RtcSessionConfigurationIceServersItem[];
-  /** Most subscribers a SHARED session holds at once. Present only when sessionModes lists SHARED. */
-  maxSharedSubscribers?: number;
-  /** Per-message authorization requirements for RTC session messages. */
-  messageAuthorizationRequirements?: RtcSessionConfigurationMessageAuthorizationRequirementsItem[];
-  /** Who makes the offer: CALLER_OFFER (initiate-session-with-offer) or ENDPOINT_OFFER (initiate-session-for-answer, SHARED only). Omitted means CALLER_OFFER only. */
-  offerModes?: RtcSessionConfigurationOfferModesItem[];
-  /** Session modes the endpoint accepts in initiate-session-with-offer. Omitted means SINGLE_PEER only. SHARED attaches the caller as one subscriber of a live session that several callers share. */
-  sessionModes?: RtcSessionConfigurationSessionModesItem[];
-  /** Discoverable media streams in SDP offer order. Directions describe the endpoint; the browser reverses SENDONLY and RECVONLY. Omitted means a video SENDONLY stream. */
-  supportedStreams?: RtcSessionConfigurationSupportedStreamsItem[];
-}
-
-/** Standard WebRTC RTCDataChannelInit options plus the required label passed to createDataChannel. Channels are bidirectional. */
-export interface RtcSessionConfigurationDataChannelsItem {
-  id?: number;
-  label: string;
-  maxPacketLifeTime?: number;
-  maxRetransmits?: number;
-  negotiated?: boolean;
-  ordered?: boolean;
-  protocol?: string;
-}
-
-/**
- * Whether the endpoint expects a full offer up front or supports trickle ICE.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type RtcSessionConfigurationIceMode = 'FULL_OFFER' | 'TRICKLE' | (string & {});
-/** Known values of {@link RtcSessionConfigurationIceMode}. */
-export const RtcSessionConfigurationIceMode = {
-  FULL_OFFER: 'FULL_OFFER',
-  TRICKLE: 'TRICKLE',
-} as const;
-
-/** The credential-free public STUN subset of the standard WebRTC RTCIceServer dictionary. URLs are discoverable configuration, never session credentials. */
-export interface RtcSessionConfigurationIceServersItem {
-  urls: RtcSessionConfigurationIceServersItemUrls;
-}
-
-export type RtcSessionConfigurationIceServersItemUrls = string | string[];
-
-/** Authorization requirements for a specific RTC session message. */
-export interface RtcSessionConfigurationMessageAuthorizationRequirementsItem {
-  authorization: RtcSessionConfigurationMessageAuthorizationRequirementsItemAuthorizationItem[];
-  messageName: string;
-}
-
-/** A typed authorization requirement for an RTC session message. */
-export interface RtcSessionConfigurationMessageAuthorizationRequirementsItemAuthorizationItem {
-  required: boolean;
-  type: string;
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type RtcSessionConfigurationOfferModesItem = 'CALLER_OFFER' | 'ENDPOINT_OFFER' | (string & {});
-/** Known values of {@link RtcSessionConfigurationOfferModesItem}. */
-export const RtcSessionConfigurationOfferModesItem = {
-  CALLER_OFFER: 'CALLER_OFFER',
-  ENDPOINT_OFFER: 'ENDPOINT_OFFER',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type RtcSessionConfigurationSessionModesItem = 'SINGLE_PEER' | 'SHARED' | (string & {});
-/** Known values of {@link RtcSessionConfigurationSessionModesItem}. */
-export const RtcSessionConfigurationSessionModesItem = {
-  SINGLE_PEER: 'SINGLE_PEER',
-  SHARED: 'SHARED',
-} as const;
-
-/** A discoverable RTC media stream supported by an endpoint. */
-export interface RtcSessionConfigurationSupportedStreamsItem {
-  /** Ordered permitted RTP codec MIME types, such as audio/opus or video/H264. Omitted uses browser defaults. */
-  codecs?: string[];
-  /** Direction from the endpoint perspective; browser SENDONLY and RECVONLY are reversed. */
-  direction: RtcSessionConfigurationSupportedStreamsItemDirection;
-  /** Stable identifier for the stream within the endpoint contract. */
-  id: string;
-  mediaKind: RtcSessionConfigurationSupportedStreamsItemMediaKind;
-}
-
-/**
- * Direction from the endpoint perspective; browser SENDONLY and RECVONLY are reversed.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type RtcSessionConfigurationSupportedStreamsItemDirection = 'SENDRECV' | 'SENDONLY' | 'RECVONLY' | 'INACTIVE' | (string & {});
-/** Known values of {@link RtcSessionConfigurationSupportedStreamsItemDirection}. */
-export const RtcSessionConfigurationSupportedStreamsItemDirection = {
-  SENDRECV: 'SENDRECV',
-  SENDONLY: 'SENDONLY',
-  RECVONLY: 'RECVONLY',
-  INACTIVE: 'INACTIVE',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type RtcSessionConfigurationSupportedStreamsItemMediaKind = 'AUDIO' | 'VIDEO' | (string & {});
-/** Known values of {@link RtcSessionConfigurationSupportedStreamsItemMediaKind}. */
-export const RtcSessionConfigurationSupportedStreamsItemMediaKind = {
-  AUDIO: 'AUDIO',
-  VIDEO: 'VIDEO',
-} as const;
-
 /** The answer generated for a real-time communication session, which completes the connection. */
 export interface RtcSessionInterfaceAnswerGeneratedForSessionMessage {
   answer: RtcAnswer;
@@ -20402,72 +19337,6 @@ export const RtcSessionSupportedStreamMediaKind = {
 
 /** Public, credential-free STUN URI using the RFC 7064 stun:host[:port] form. This version supports DNS names and IPv4 hosts, with ports 1 through 65535. IPv6 literals, secure STUN, TURN, paths, queries and fragments are not supported by this configuration subset. */
 export type RtcStunUrl = string;
-
-/** What this device's viewer plays: a live WebRTC session, such as a camera's shared session shown on a TV, that it answers or, with ENDPOINT_OFFER, offers. */
-export interface RtcViewerConfiguration {
-  /** FULL_OFFER: every offer and answer, the caller's and the viewer's, carries all of its ICE candidates. */
-  iceMode: RtcViewerConfigurationIceMode;
-  /** Tallest video the viewer decodes, in pixels. */
-  maxVideoHeight?: number;
-  /** Widest video the viewer decodes, in pixels. */
-  maxVideoWidth?: number;
-  /** Who makes the offer: CALLER_OFFER (view-session-with-offer) or ENDPOINT_OFFER (view-session-for-answer, with data channels). Omitted means CALLER_OFFER only. */
-  offerModes?: RtcViewerConfigurationOfferModesItem[];
-  /** Streams the viewer can receive. Directions describe the device, so a viewer lists RECVONLY streams. */
-  supportedStreams: RtcViewerConfigurationSupportedStreamsItem[];
-}
-
-/**
- * FULL_OFFER: every offer and answer, the caller's and the viewer's, carries all of its ICE candidates.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type RtcViewerConfigurationIceMode = 'FULL_OFFER' | (string & {});
-/** Known values of {@link RtcViewerConfigurationIceMode}. */
-export const RtcViewerConfigurationIceMode = {
-  FULL_OFFER: 'FULL_OFFER',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type RtcViewerConfigurationOfferModesItem = 'CALLER_OFFER' | 'ENDPOINT_OFFER' | (string & {});
-/** Known values of {@link RtcViewerConfigurationOfferModesItem}. */
-export const RtcViewerConfigurationOfferModesItem = {
-  CALLER_OFFER: 'CALLER_OFFER',
-  ENDPOINT_OFFER: 'ENDPOINT_OFFER',
-} as const;
-
-/** A discoverable RTC media stream supported by an endpoint. */
-export interface RtcViewerConfigurationSupportedStreamsItem {
-  /** Ordered permitted RTP codec MIME types, such as audio/opus or video/H264. Omitted uses browser defaults. */
-  codecs?: string[];
-  /** Direction from the endpoint perspective; browser SENDONLY and RECVONLY are reversed. */
-  direction: RtcViewerConfigurationSupportedStreamsItemDirection;
-  /** Stable identifier for the stream within the endpoint contract. */
-  id: string;
-  mediaKind: RtcViewerConfigurationSupportedStreamsItemMediaKind;
-}
-
-/**
- * Direction from the endpoint perspective; browser SENDONLY and RECVONLY are reversed.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type RtcViewerConfigurationSupportedStreamsItemDirection = 'SENDRECV' | 'SENDONLY' | 'RECVONLY' | 'INACTIVE' | (string & {});
-/** Known values of {@link RtcViewerConfigurationSupportedStreamsItemDirection}. */
-export const RtcViewerConfigurationSupportedStreamsItemDirection = {
-  SENDRECV: 'SENDRECV',
-  SENDONLY: 'SENDONLY',
-  RECVONLY: 'RECVONLY',
-  INACTIVE: 'INACTIVE',
-} as const;
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type RtcViewerConfigurationSupportedStreamsItemMediaKind = 'AUDIO' | 'VIDEO' | (string & {});
-/** Known values of {@link RtcViewerConfigurationSupportedStreamsItemMediaKind}. */
-export const RtcViewerConfigurationSupportedStreamsItemMediaKind = {
-  AUDIO: 'AUDIO',
-  VIDEO: 'VIDEO',
-} as const;
 
 /** Completes a view that view-session-for-answer offered, with the peer's SDP answer carrying every ICE candidate. Answered with viewing-answer-accepted. */
 export interface RtcViewerInterfaceCompleteViewingWithAnswerMessage {
@@ -21615,70 +20484,6 @@ export const SecurityPanelCarbonMonoxideAlarmAttributeValue = {
   ALARM: 'ALARM',
 } as const;
 
-/** Security panels accept arm and disarm commands and report alarm and arming states. Use those reports to show the status supplied by a connected panel. */
-export interface SecurityPanelConfiguration {
-  alerts?: SecurityPanelConfigurationAlertsItem[];
-  assets?: Array<{ [key: string]: unknown }>;
-  playlists?: SecurityPanelConfigurationPlaylistsItem[];
-  supportedArmStates?: SecurityPanelConfigurationSupportedArmStatesItem[];
-  supportedAuthorizationTypes?: SecurityPanelConfigurationSupportedAuthorizationTypesItem[];
-}
-
-/** A security alert type */
-export interface SecurityPanelConfigurationAlertsItem {
-  type?: SecurityPanelConfigurationAlertsItemType;
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type SecurityPanelConfigurationAlertsItemType = 'CHIME' | 'SIREN' | 'ENTRY_DELAY' | 'EXIT_DELAY' | (string & {});
-/** Known values of {@link SecurityPanelConfigurationAlertsItemType}. */
-export const SecurityPanelConfigurationAlertsItemType = {
-  CHIME: 'CHIME',
-  SIREN: 'SIREN',
-  ENTRY_DELAY: 'ENTRY_DELAY',
-  EXIT_DELAY: 'EXIT_DELAY',
-} as const;
-
-/** A security panel audio playlist */
-export interface SecurityPanelConfigurationPlaylistsItem {
-  id?: string;
-  playOrder?: SecurityPanelConfigurationPlaylistsItemPlayOrderItem[];
-}
-
-/** A play order item for security panel audio playback */
-export interface SecurityPanelConfigurationPlaylistsItemPlayOrderItem {
-  assetId?: string;
-  loopCount?: number;
-  loopPauseInMilliseconds?: number;
-}
-
-/** A supported security arm state */
-export interface SecurityPanelConfigurationSupportedArmStatesItem {
-  value?: SecurityPanelConfigurationSupportedArmStatesItemValue;
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type SecurityPanelConfigurationSupportedArmStatesItemValue = 'ARMED_AWAY' | 'ARMED_STAY' | 'ARMED_NIGHT' | 'DISARMED' | (string & {});
-/** Known values of {@link SecurityPanelConfigurationSupportedArmStatesItemValue}. */
-export const SecurityPanelConfigurationSupportedArmStatesItemValue = {
-  ARMED_AWAY: 'ARMED_AWAY',
-  ARMED_STAY: 'ARMED_STAY',
-  ARMED_NIGHT: 'ARMED_NIGHT',
-  DISARMED: 'DISARMED',
-} as const;
-
-/** A supported security authorization type */
-export interface SecurityPanelConfigurationSupportedAuthorizationTypesItem {
-  type?: SecurityPanelConfigurationSupportedAuthorizationTypesItemType;
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type SecurityPanelConfigurationSupportedAuthorizationTypesItemType = 'FOUR_DIGIT_PIN' | (string & {});
-/** Known values of {@link SecurityPanelConfigurationSupportedAuthorizationTypesItemType}. */
-export const SecurityPanelConfigurationSupportedAuthorizationTypesItemType = {
-  FOUR_DIGIT_PIN: 'FOUR_DIGIT_PIN',
-} as const;
-
 /** Whether the panel is in an entry delay or an exit delay, and how many seconds the delay lasts. */
 export interface SecurityPanelDelayStateAttribute {
   delayInSeconds?: number;
@@ -21942,25 +20747,6 @@ export type SecurityPanelWaterAlarmAttributeValue = 'OK' | 'ALARM' | (string & {
 export const SecurityPanelWaterAlarmAttributeValue = {
   OK: 'OK',
   ALARM: 'ALARM',
-} as const;
-
-/** Security PINs create, update, query, and delete PIN records. Follow operation results and PIN reports when managing the records supported by a device. */
-export interface SecurityPinConfiguration {
-  maxLength?: number;
-  /** Maximum simultaneous PINs the device holds; 1 means a single-PIN lock. Absent means unknown or unlimited. */
-  maxPins?: number;
-  minLength?: number;
-  /** Explicit device PIN regular expression; absent means no character restriction. */
-  pattern?: string;
-  supportedKinds?: SecurityPinConfigurationSupportedKindsItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type SecurityPinConfigurationSupportedKindsItem = 'PERMANENT' | 'TEMPORARY' | (string & {});
-/** Known values of {@link SecurityPinConfigurationSupportedKindsItem}. */
-export const SecurityPinConfigurationSupportedKindsItem = {
-  PERMANENT: 'PERMANENT',
-  TEMPORARY: 'TEMPORARY',
 } as const;
 
 /** Verified optional device PIN restrictions. Missing restrictions impose no additional Port OS policy. */
@@ -22804,65 +21590,6 @@ export const SpatialAxisDirection = {
   DOWN: 'DOWN',
 } as const;
 
-/** Descriptive spatial declaration of a group route (home, floor/map, room or zone) or of a located endpoint (role DEVICE). It declares no control messages. */
-export interface SpatialConfiguration {
-  /** Coordinate system of a provider frame. Declared only where the provider's units and axes are proven. */
-  coordinateSystem?: SpatialConfigurationCoordinateSystem;
-  /** Home, floor/map, room, zone or located device. Zones may overlap. DEVICE is a located thing, declared on an endpoint route, that reports its pose. */
-  role: SpatialConfigurationRole;
-}
-
-/** Coordinate system of a provider frame. Declared only where the provider's units and axes are proven. */
-export interface SpatialConfigurationCoordinateSystem {
-  /** Number of coordinate dimensions */
-  dimensions: number;
-  /** Length unit of coordinates in this frame */
-  unit: SpatialConfigurationCoordinateSystemUnit;
-  /** Direction in which an axis increases, relative to the provider's map as presented to the user */
-  xAxis: SpatialConfigurationCoordinateSystemXAxis;
-  yAxis: SpatialConfigurationCoordinateSystemXAxis;
-}
-
-/**
- * Length unit of coordinates in this frame
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type SpatialConfigurationCoordinateSystemUnit = 'METER' | (string & {});
-/** Known values of {@link SpatialConfigurationCoordinateSystemUnit}. */
-export const SpatialConfigurationCoordinateSystemUnit = {
-  METER: 'METER',
-} as const;
-
-/**
- * Direction in which an axis increases, relative to the provider's map as presented to the user
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type SpatialConfigurationCoordinateSystemXAxis = 'RIGHT' | 'LEFT' | 'UP' | 'DOWN' | (string & {});
-/** Known values of {@link SpatialConfigurationCoordinateSystemXAxis}. */
-export const SpatialConfigurationCoordinateSystemXAxis = {
-  RIGHT: 'RIGHT',
-  LEFT: 'LEFT',
-  UP: 'UP',
-  DOWN: 'DOWN',
-} as const;
-
-/**
- * Home, floor/map, room, zone or located device. Zones may overlap. DEVICE is a located thing, declared on an endpoint route, that reports its pose.
- *
- * Open enum: values the SDK does not know yet are kept as-is.
- */
-export type SpatialConfigurationRole = 'HOME' | 'FLOOR' | 'ROOM' | 'ZONE' | 'DEVICE' | (string & {});
-/** Known values of {@link SpatialConfigurationRole}. */
-export const SpatialConfigurationRole = {
-  HOME: 'HOME',
-  FLOOR: 'FLOOR',
-  ROOM: 'ROOM',
-  ZONE: 'ZONE',
-  DEVICE: 'DEVICE',
-} as const;
-
 /** A position as [x, y] or [x, y, z] in the frame's coordinate system */
 export type SpatialCoordinate = number[];
 
@@ -23369,19 +22096,6 @@ export interface SpeechInput {
 export type SpeechInputType = 'SSML' | 'CANNED_TTS' | (string & {});
 /** Known values of {@link SpeechInputType}. */
 export const SpeechInputType = {
-  SSML: 'SSML',
-  CANNED_TTS: 'CANNED_TTS',
-} as const;
-
-/** Speech synthesizers accept a request to speak. Use them to send spoken output to a connected device or integration. */
-export interface SpeechSynthesizerConfiguration {
-  supportedInputTypes?: SpeechSynthesizerConfigurationSupportedInputTypesItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type SpeechSynthesizerConfigurationSupportedInputTypesItem = 'SSML' | 'CANNED_TTS' | (string & {});
-/** Known values of {@link SpeechSynthesizerConfigurationSupportedInputTypesItem}. */
-export const SpeechSynthesizerConfigurationSupportedInputTypesItem = {
   SSML: 'SSML',
   CANNED_TTS: 'CANNED_TTS',
 } as const;
@@ -24154,12 +22868,6 @@ export const TextToSpeechNodeConfigurationSampleRate = {
   '48000': 48000,
 } as const;
 
-/** Thermostats set a target temperature and select a heating or cooling mode. Read the reported setpoints and operating mode to show the current settings. */
-export interface ThermostatConfiguration {
-  supportedFanModes?: string[];
-  supportedModes?: string[];
-}
-
 /** Raise or lower the target temperature by an amount relative to its current value. */
 export interface ThermostatInterfaceAdjustTargetTemperatureMessage {
   targetSetpointDelta: TemperatureSetpoint;
@@ -24831,23 +23539,6 @@ export const WaterFlow = {
   CUSTOM: 'CUSTOM',
 } as const;
 
-/** Water heaters set a temperature and operating mode. Read the temperature setpoint and mode to show the settings supplied by a connected heater. */
-export interface WaterHeaterConfiguration {
-  /** Supported water heater modes */
-  supportedModes?: WaterHeaterConfigurationSupportedModesItem[];
-}
-
-/** Open enum: values the SDK does not know yet are kept as-is. */
-export type WaterHeaterConfigurationSupportedModesItem = 'OFF' | 'AUTO' | 'HEAT' | 'ECO' | 'BOOST' | (string & {});
-/** Known values of {@link WaterHeaterConfigurationSupportedModesItem}. */
-export const WaterHeaterConfigurationSupportedModesItem = {
-  OFF: 'OFF',
-  AUTO: 'AUTO',
-  HEAT: 'HEAT',
-  ECO: 'ECO',
-  BOOST: 'BOOST',
-} as const;
-
 export interface WaterHeaterInterfaceConfiguration {
   /** Supported water heater modes */
   supportedModes?: WaterHeaterInterfaceConfigurationSupportedModesItem[];
@@ -25194,20 +23885,6 @@ export interface WindSpeedSensorMeasuredValueAttributeValue {
   isNull: boolean;
   /** The measured value */
   value: number;
-}
-
-/** Window coverings move to a requested lift or tilt percentage. Read their reported position to keep a shade or blind control in step with the device. */
-export interface WindowCoveringConfiguration {
-  /**
-   * Whether the window covering supports lift control
-   * @defaultValue true
-   */
-  supportsLift?: boolean;
-  /**
-   * Whether the window covering supports tilt control
-   * @defaultValue false
-   */
-  supportsTilt?: boolean;
 }
 
 export interface WindowCoveringInterfaceConfiguration {
