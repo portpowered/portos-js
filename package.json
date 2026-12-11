@@ -1,0 +1,35 @@
+{
+  "name": "@portpowered/portos",
+  "version": "0.1.0",
+  "description": "Port OS client SDK for TypeScript and JavaScript (Node 20+, Bun, Deno, browsers).",
+  "license": "Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "generate": "cd ../portos-sdkgen && go run ./cmd/portos-sdkgen emit --lang ts --ir ../_contract/portos.ir.json --out ../portos-js/src/generated",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run typecheck && node --test --experimental-strip-types \"test/unit/*.test.ts\"",
+    "test:live": "node --test --experimental-strip-types \"test/live/*.test.ts\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.0.2"
+  }
+}
