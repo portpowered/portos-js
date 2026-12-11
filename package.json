@@ -22,11 +22,13 @@
     "node": ">=20"
   },
   "scripts": {
-    "generate": "cd ../portos-sdkgen && go run ./cmd/portos-sdkgen emit --lang ts --ir ../_contract/portos.ir.json --out ../portos-js/src/generated",
+    "generate": "bash scripts/generate.sh",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
     "build": "tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run typecheck && node --test --experimental-strip-types \"test/unit/*.test.ts\"",
-    "test:live": "node --test --experimental-strip-types \"test/live/*.test.ts\""
+    "test:live": "node --test --experimental-strip-types \"test/live/*.test.ts\"",
+    "prepack": "npm run clean && npm run build"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
@@ -39,5 +41,16 @@
   "homepage": "https://portoperatingsystem.com",
   "bugs": {
     "url": "https://github.com/portpowered/portos-js/issues"
+  },
+  "keywords": [
+    "portos",
+    "port os",
+    "smart home",
+    "iot",
+    "sdk",
+    "api"
+  ],
+  "publishConfig": {
+    "access": "public"
   }
 }

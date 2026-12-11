@@ -3,7 +3,7 @@
 /** The contract package this SDK was generated from. */
 export const CONTRACT_PACKAGE = '@portpowered/reference-data';
 /** The contract package version this SDK was generated from; sent in the User-Agent. */
-export const CONTRACT_VERSION = '0.5.27+main.a4fa10d52';
+export const CONTRACT_VERSION = '0.5.28';
 /** The OpenAPI info.version of the contract. */
 export const API_VERSION = '1.0';
 /** sha256 of the contract's openapi.json and capabilities.json. */

@@ -141,13 +141,16 @@ Capability helpers are generated per interface, with one builder for each messag
 
 ```sh
 npm install
-npm run generate   # cd ../portos-sdkgen && go run ./cmd/portos-sdkgen emit --lang ts ...
+npm run generate   # scripts/generate.sh: portos-sdkgen (needs Go and bash) from contract.json
 npm run build      # tsc -> dist/ (.js + .d.ts)
 npm test           # strict typecheck + unit tests (fake fetch and clock)
 PORTOS_ACCESS_TOKEN=... npm run test:live   # skipped without a token
 ```
 
-Do not edit `src/generated/`: it is regenerated from the contract.
+Do not edit `src/generated/`: [portos-sdkgen](https://github.com/portpowered/portos-sdkgen) writes it from the
+`@portpowered/reference-data` release that [`contract.json`](contract.json) names, with the generator version it pins,
+and CI fails if it differs. `PORTOS_SDKGEN=../portos-sdkgen npm run generate` uses a local generator checkout. A daily
+workflow proposes newer contract releases; see [RELEASING.md](RELEASING.md).
 
 The examples are in `examples/`. After `npm run build`, run one with
 `node --experimental-strip-types examples/list-endpoints.ts`.
