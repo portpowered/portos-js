@@ -31,5 +31,13 @@
   "devDependencies": {
     "@types/node": "^26.6.12",
     "typescript": "^7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/portpowered/portos-js.git"
+  },
+  "homepage": "https://portoperatingsystem.com",
+  "bugs": {
+    "url": "https://github.com/portpowered/portos-js/issues"
   }
 }
