@@ -2348,6 +2348,9 @@ export interface CalendarEvent {
   title?: string;
 }
 
+/** Configuration schema for calendar provider capability interface */
+export interface CalendarProviderConfiguration {}
+
 /** List available calendars. */
 export interface CalendarProviderInterfaceListCalendarsMessage {}
 
@@ -3937,24 +3940,6 @@ export interface ConductivityInterfaceMeasuredValueAttribute {
   value: MeasurementValue;
 }
 
-/** Configuration schema for calendar provider capability interface */
-export interface Configuration {}
-
-/** Configuration schema for contacts provider capability interface */
-export interface Configuration2 {}
-
-/** Configuration schema for control routes provider capability interface */
-export interface Configuration3 {}
-
-/** List, download, upload and delete provider files, including photo libraries. Advertise only implemented messages. */
-export interface Configuration4 {}
-
-/** Configuration schema for reminders provider capability interface */
-export interface Configuration5 {}
-
-/** The text interface takes no configuration; routes declare it with an empty configuration. */
-export interface Configuration6 {}
-
 /** Admits an external connection provider before it connects or reports routes. The plugin identity is derived from the authenticated principal, client identity and transport. The server assigns the scoped identity. An existing id selects replacement with If-Match. A caller cannot set an owner, connection ID, active state, deployment configuration or executable handlers. This host requires auth.type NONE and no application, authorizationVariants or regionalizations for connection providers; unsupported hosted authorization declarations return 400 INVALID_PLUGIN_MANIFEST. */
 export interface ConnectionPluginRegistrationRequest {
   /** Existing host-assigned plugin identifier to replace. Omit to create the principal/client/transport registration; an occupied scope returns 409. */
@@ -4055,6 +4040,9 @@ export const ContactSensorInterfaceDetectionStateAttributeValue = {
   NOT_DETECTED: 'NOT_DETECTED',
   DETECTED: 'DETECTED',
 } as const;
+
+/** Configuration schema for contacts provider capability interface */
+export interface ContactsProviderConfiguration {}
 
 /** Request to list contacts from a contacts provider */
 export interface ContactsProviderInterfaceListContactsMessage {}
@@ -4458,6 +4446,9 @@ export interface ControlRouteReportItem {
   attributes?: AttributeSelection[];
   cookies?: { [key: string]: unknown };
 }
+
+/** Configuration schema for control routes provider capability interface */
+export interface ControlRoutesProviderConfiguration {}
 
 /** Response acknowledging that a message was dispatched, not necessarily that it did anything (for example on infrared devices, where no ack is feasible). */
 export interface ControlRoutesProviderInterfaceAcknowledgedMessage {}
@@ -7129,6 +7120,9 @@ export const FanMode = {
 } as const;
 
 export interface FileUriToAudioPlayUriNodeConfiguration {}
+
+/** List, download, upload and delete provider files, including photo libraries. Advertise only implemented messages. */
+export interface FilesystemProviderConfiguration {}
 
 /** Delete file. */
 export interface FilesystemProviderInterfaceDeleteFileMessage {
@@ -18177,6 +18171,9 @@ export interface ReminderList {
   title?: string;
 }
 
+/** Configuration schema for reminders provider capability interface */
+export interface RemindersProviderConfiguration {}
+
 /** Create a reminder in a discovered list. Creation is sent once; refresh before retrying an uncertain result. */
 export interface RemindersProviderInterfaceCreateReminderMessage {
   /** Whether the supplied due date represents an all-day reminder. */
@@ -23902,6 +23899,9 @@ export const TemperatureSetpointScale = {
   CELSIUS: 'CELSIUS',
   FAHRENHEIT: 'FAHRENHEIT',
 } as const;
+
+/** The text interface takes no configuration; routes declare it with an empty configuration. */
+export interface TextConfiguration {}
 
 /** Send text to the device or service. */
 export interface TextInterfaceTextMessage {
