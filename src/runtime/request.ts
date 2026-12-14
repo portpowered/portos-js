@@ -1,3 +1,6 @@
+/** The fetch signature the SDK uses (any `typeof fetch` fits); inject a fake one in tests. */
+export type FetchLike = (input: string, init: RequestInit) => Promise<Response>;
+
 /** How generated operations describe one HTTP request to the transport. */
 export interface RequestSpec {
   operationId: string;

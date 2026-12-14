@@ -1,24 +1,44 @@
-import { OAUTH } from '../generated/meta.ts';
 import type { Clock } from './clock.ts';
-import { systemClock } from './clock.ts';
-import { ApiError } from './errors.ts';
-import type { FetchLike } from './transport.ts';
-import { USER_AGENT } from './version.ts';
+import type { DPoP } from './dpop.ts';
+import type { ClientAuthMethod, OAuthClientOptions, OAuthEndpoints, TokenSet } from './oauth.ts';
+import { OAuthClient } from './oauth.ts';
+import type { Hooks } from './hooks.ts';
+import type { FetchLike } from './request.ts';
 
-/** Supplies the bearer token for each request. */
+/** What the client sends in `Authorization`: `<scheme> <token>`, plus a DPoP proof when the scheme is DPoP. */
+export interface Credential {
+  token: string;
+  /** `Bearer`, or `DPoP` for a DPoP-bound access token. */
+  scheme: 'Bearer' | 'DPoP';
+  /** Signs the proof for a DPoP credential; falls back to the client's `dpop` option. */
+  dpop?: DPoP | undefined;
+}
+
+/**
+ * The one credential interface: the client asks it for a token before each request and tells it about a 401.
+ * Implement `getToken` (Bearer); implement `getCredential` too for DPoP-bound tokens.
+ */
 export interface AuthProvider {
   /** Returns the access token to send, or undefined to send none. */
   getToken(signal?: AbortSignal): Promise<string | undefined>;
+  /** The token with its scheme. When present the client uses it instead of `getToken`. */
+  getCredential?(signal?: AbortSignal): Promise<Credential | undefined>;
   /** Called once when the server answers 401 to token; a refreshing provider drops it and refreshes. */
   invalidate?(token: string): void;
+  /**
+   * Called by the client once with its fetch, clock and hooks. OAuth providers send their token requests
+   * through them unless they were given their own.
+   */
+  attach?(context: { fetch?: FetchLike | undefined; clock?: Clock | undefined; hooks?: Hooks | undefined }): void;
 }
 
 /** A callback returning the current access token (sync or async). */
 export type TokenProvider = (signal?: AbortSignal) => string | undefined | Promise<string | undefined>;
 
-/** Always sends the same access token. */
-export function staticToken(token: string): AuthProvider {
-  return { getToken: async () => token };
+/** Always sends the same access token. Pass `{ scheme: 'DPoP', dpop }` for a DPoP-bound token. */
+export function staticToken(token: string, options: { scheme?: 'Bearer' | 'DPoP'; dpop?: DPoP } = {}): AuthProvider {
+  const credential: Credential = { token, scheme: options.scheme ?? 'Bearer', dpop: options.dpop };
+  return { getToken: async () => token, getCredential: async () => credential };
 }
 
 /** Normalizes the accepted auth forms: a token string, a callback, or a provider object. */
@@ -29,115 +49,183 @@ export function toAuthProvider(auth: string | TokenProvider | AuthProvider | und
   return auth;
 }
 
-/** Tokens from the OAuth token endpoint. */
-export interface OAuthTokens {
-  accessToken: string;
+/** Tokens after a refresh: the refresh token is always present (the rotated one when the server rotated it). */
+export interface OAuthTokens extends TokenSet {
   refreshToken: string;
-  /** Epoch milliseconds, when the server sent expires_in. */
-  expiresAt: number | undefined;
-  tokenType: string | undefined;
-  scope: string | undefined;
 }
 
-export interface RefreshTokenAuthOptions {
-  refreshToken: string;
-  /** The OAuth client the refresh token was issued to. */
+/** Options every OAuth-backed provider shares. */
+interface OAuthProviderOptions extends Partial<OAuthEndpoints> {
+  /** Use this OAuth client (its endpoints, client authentication, fetch, clock and DPoP key). */
+  oauth?: OAuthClient;
   clientId?: string;
   clientSecret?: string;
-  /** Defaults to the contract's OAuth token URL. */
-  tokenUrl?: string;
+  clientAuthMethod?: ClientAuthMethod;
+  /** Bind tokens to this DPoP key: token requests carry proofs and DPoP tokens are used with proofs. */
+  dpop?: DPoP;
   scope?: string;
   /** RFC 8707 resource indicator, when the grant was bound to one. */
   resource?: string;
-  /** A current access token, if you have one, and its expiry (epoch ms). */
-  accessToken?: string;
-  expiresAt?: number;
-  /** Refresh this long before expiry. Default 60 000 ms. */
+  /** Renew this long before expiry. Default 60 000 ms. */
   refreshSkewMs?: number;
-  /** Called after every refresh: persist the (rotated) refresh token here. */
-  onTokens?: (tokens: OAuthTokens) => void | Promise<void>;
   fetch?: FetchLike;
   clock?: Clock;
 }
 
-/**
- * OAuth refresh-token grant against the contract's token URL. Concurrent callers share one
- * in-flight refresh; a 401 from the API invalidates the access token and triggers one refresh.
- */
-export class RefreshTokenAuth implements AuthProvider {
-  readonly #opts: RefreshTokenAuthOptions;
-  readonly #fetch: FetchLike;
-  readonly #clock: Clock;
-  #refreshToken: string;
-  #accessToken: string | undefined;
-  #expiresAt: number | undefined;
-  #inflight: Promise<string> | undefined;
+function oauthClientOf(o: OAuthProviderOptions, who: string): OAuthClient {
+  if (o.oauth) return o.oauth;
+  if (!o.clientId) throw new TypeError(`${who} needs clientId (or an oauth client)`);
+  const pick = ['clientSecret', 'clientAuthMethod', 'dpop', 'fetch', 'clock', 'issuer', 'authorizationUrl', 'tokenUrl', 'deviceAuthorizationUrl', 'revocationUrl', 'registrationUrl'] as const;
+  const client: OAuthClientOptions = { clientId: o.clientId };
+  for (const k of pick) if (o[k] !== undefined) (client as unknown as Record<string, unknown>)[k] = o[k];
+  return new OAuthClient(client);
+}
 
-  constructor(opts: RefreshTokenAuthOptions) {
-    this.#opts = opts;
-    this.#fetch = opts.fetch ?? ((input, init) => globalThis.fetch(input, init));
-    this.#clock = opts.clock ?? systemClock;
-    this.#refreshToken = opts.refreshToken;
+/** Caches an access token until shortly before expiry and renews it through one in-flight request. */
+abstract class CachingTokenAuth implements AuthProvider {
+  protected readonly oauth: OAuthClient;
+  readonly #skew: number;
+  readonly #dpop: DPoP | undefined;
+  #accessToken: string | undefined;
+  #tokenType: string | undefined;
+  #expiresAt: number | undefined;
+  #inflight: Promise<TokenSet> | undefined;
+
+  protected constructor(oauth: OAuthClient, opts: { refreshSkewMs?: number | undefined; dpop?: DPoP | undefined; accessToken?: string | undefined; expiresAt?: number | undefined; tokenType?: string | undefined }) {
+    this.oauth = oauth;
+    this.#skew = opts.refreshSkewMs ?? 60_000;
+    this.#dpop = opts.dpop;
     this.#accessToken = opts.accessToken;
     this.#expiresAt = opts.expiresAt;
+    this.#tokenType = opts.tokenType;
   }
 
-  async getToken(): Promise<string> {
-    const skew = this.#opts.refreshSkewMs ?? 60_000;
-    if (this.#accessToken !== undefined && (this.#expiresAt === undefined || this.#clock.now() < this.#expiresAt - skew)) {
-      return this.#accessToken;
+  /** Gets fresh tokens. Not cancellable per caller: concurrent callers share it. */
+  protected abstract fetchTokens(): Promise<TokenSet>;
+
+  async getToken(signal?: AbortSignal): Promise<string> {
+    return (await this.getCredential(signal)).token;
+  }
+
+  async getCredential(signal?: AbortSignal): Promise<Credential> {
+    let token = this.#accessToken;
+    if (token === undefined || (this.#expiresAt !== undefined && this.oauth.clock.now() >= this.#expiresAt - this.#skew)) {
+      signal?.throwIfAborted();
+      token = (await this.#renew()).accessToken;
     }
-    return this.refresh();
+    const dpop = this.#dpop ?? this.oauth.dpop;
+    return { token, scheme: this.#tokenType?.toLowerCase() === 'dpop' ? 'DPoP' : 'Bearer', dpop };
   }
 
   invalidate(token: string): void {
     if (token === this.#accessToken) this.#accessToken = undefined;
   }
 
-  /** Runs the refresh-token grant now (deduplicated with any refresh already in flight). */
-  refresh(): Promise<string> {
-    this.#inflight ??= this.#doRefresh().finally(() => {
-      this.#inflight = undefined;
-    });
-    return this.#inflight;
+  attach(context: { fetch?: FetchLike | undefined; clock?: Clock | undefined; hooks?: Hooks | undefined }): void {
+    this.oauth.attach(context);
   }
 
-  async #doRefresh(): Promise<string> {
+  /** Renews the access token now (deduplicated with any renewal already in flight). */
+  async refresh(): Promise<string> {
+    return (await this.#renew()).accessToken;
+  }
+
+  #renew(): Promise<TokenSet> {
+    this.#inflight ??= this.fetchTokens()
+      .then((t) => {
+        this.#accessToken = t.accessToken;
+        this.#expiresAt = t.expiresAt;
+        this.#tokenType = t.tokenType;
+        return t;
+      })
+      .finally(() => {
+        this.#inflight = undefined;
+      });
+    return this.#inflight;
+  }
+}
+
+export interface RefreshTokenAuthOptions extends OAuthProviderOptions {
+  refreshToken: string;
+  /** A current access token, if you have one, its expiry (epoch ms) and type. */
+  accessToken?: string;
+  expiresAt?: number;
+  tokenType?: string;
+  /** Called after every refresh: persist the (rotated) refresh token here. */
+  onTokens?: (tokens: OAuthTokens) => void | Promise<void>;
+}
+
+/**
+ * OAuth refresh-token grant. Caches the access token until 60 s before expiry, shares one in-flight refresh
+ * between concurrent callers, stores rotated refresh tokens (and reports them to `onTokens`), and refreshes once
+ * more when the API answers 401.
+ */
+export class RefreshTokenAuth extends CachingTokenAuth {
+  readonly #opts: RefreshTokenAuthOptions;
+  #refreshToken: string;
+
+  constructor(opts: RefreshTokenAuthOptions) {
+    super(oauthClientOf(opts, 'RefreshTokenAuth'), opts);
+    this.#opts = opts;
+    this.#refreshToken = opts.refreshToken;
+  }
+
+  /** Continues a sign-in: wraps the tokens `exchangeCode`, `completeAuthorization` or `pollDeviceToken` returned. */
+  static fromTokens(tokens: TokenSet, opts: Omit<RefreshTokenAuthOptions, 'refreshToken' | 'accessToken' | 'expiresAt' | 'tokenType'> & { oauth: OAuthClient }): RefreshTokenAuth {
+    if (!tokens.refreshToken) throw new TypeError('the token response has no refresh_token');
+    const o: RefreshTokenAuthOptions = { ...opts, refreshToken: tokens.refreshToken, accessToken: tokens.accessToken, tokenType: tokens.tokenType };
+    if (tokens.expiresAt !== undefined) o.expiresAt = tokens.expiresAt;
+    return new RefreshTokenAuth(o);
+  }
+
+  protected async fetchTokens(): Promise<TokenSet> {
     const o = this.#opts;
-    const form = new URLSearchParams({ grant_type: 'refresh_token', refresh_token: this.#refreshToken });
-    if (o.clientId) form.set('client_id', o.clientId);
-    if (o.clientSecret) form.set('client_secret', o.clientSecret);
-    if (o.scope) form.set('scope', o.scope);
-    if (o.resource) form.set('resource', o.resource);
-    const headers: Record<string, string> = {
-      'Content-Type': 'application/x-www-form-urlencoded',
-      Accept: 'application/json',
-      'X-Portos-Client': USER_AGENT,
-    };
-    const res = await this.#fetch(o.tokenUrl ?? OAUTH.tokenUrl, { method: 'POST', headers, body: form.toString() });
-    const text = await res.text();
-    if (!res.ok) throw ApiError.from(res.status, res.statusText, text, 'refreshToken');
-    const body = JSON.parse(text) as Record<string, unknown>;
-    const accessToken = body['access_token'];
-    if (typeof accessToken !== 'string' || accessToken === '') {
-      throw ApiError.from(res.status, 'token response without access_token', '', 'refreshToken');
-    }
-    const expiresIn = typeof body['expires_in'] === 'number' ? body['expires_in'] : undefined;
-    this.#accessToken = accessToken;
-    this.#expiresAt = expiresIn === undefined ? undefined : this.#clock.now() + expiresIn * 1000;
-    if (typeof body['refresh_token'] === 'string' && body['refresh_token'] !== '') this.#refreshToken = body['refresh_token'];
-    await o.onTokens?.({
-      accessToken,
-      refreshToken: this.#refreshToken,
-      expiresAt: this.#expiresAt,
-      tokenType: typeof body['token_type'] === 'string' ? body['token_type'] : undefined,
-      scope: typeof body['scope'] === 'string' ? body['scope'] : undefined,
-    });
-    return accessToken;
+    const params: { scope?: string; resource?: string } = {};
+    if (o.scope) params.scope = o.scope;
+    if (o.resource) params.resource = o.resource;
+    const t = await this.oauth.refresh(this.#refreshToken, params);
+    if (t.refreshToken) this.#refreshToken = t.refreshToken;
+    await o.onTokens?.({ ...t, refreshToken: this.#refreshToken });
+    return t;
   }
 }
 
 /** Shorthand for `new RefreshTokenAuth(opts)`. */
 export function refreshTokenAuth(opts: RefreshTokenAuthOptions): RefreshTokenAuth {
   return new RefreshTokenAuth(opts);
+}
+
+export interface ClientCredentialsAuthOptions extends OAuthProviderOptions {
+  clientId?: string;
+  clientSecret?: string;
+  /** Called after every new token. */
+  onTokens?: (tokens: TokenSet) => void | Promise<void>;
+}
+
+/**
+ * OAuth client-credentials grant for servers and automation (Node, never a browser: it holds the client secret).
+ * Fetches a token on first use, renews it 60 s before expiry and after a 401, one request at a time.
+ */
+export class ClientCredentialsAuth extends CachingTokenAuth {
+  readonly #opts: ClientCredentialsAuthOptions;
+
+  constructor(opts: ClientCredentialsAuthOptions) {
+    super(oauthClientOf(opts, 'ClientCredentialsAuth'), opts);
+    this.#opts = opts;
+  }
+
+  protected async fetchTokens(): Promise<TokenSet> {
+    const o = this.#opts;
+    const params: { scope?: string; resource?: string } = {};
+    if (o.scope) params.scope = o.scope;
+    if (o.resource) params.resource = o.resource;
+    const t = await this.oauth.clientCredentials(params);
+    await o.onTokens?.(t);
+    return t;
+  }
+}
+
+/** Shorthand for `new ClientCredentialsAuth(opts)`. */
+export function clientCredentialsAuth(opts: ClientCredentialsAuthOptions): ClientCredentialsAuth {
+  return new ClientCredentialsAuth(opts);
 }
