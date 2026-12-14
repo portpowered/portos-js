@@ -60,17 +60,20 @@ test('retries idempotent requests on 503 honoring Retry-After, then succeeds', a
   assert.deepEqual(clock.sleeps, [2000, 500]); // Retry-After, then backoff step 2 (1000 ms, jitter 0 -> half)
 });
 
-test('non-idempotent requests retry only on 429 (and 503 with Retry-After)', async () => {
-  const clock = fakeClock();
-  const f = fakeFetch(() => apiError(429, 'RATE_LIMITED', 'RATE_LIMIT', 'slow'), () => json({ results: [] }));
-  const api = new PortosApi(new Transport({ ...base, fetch: f.fetch, clock }));
-  await api.endpoints.endpointQuery(query);
-  assert.deepEqual(clock.sleeps, [250]);
+test('a request that is neither idempotent nor keyed is never retried; an auto-keyed write is', async () => {
+  const unkeyed = { ...base, autoIdempotencyKey: false };
+  const f = fakeFetch(() => apiError(429, 'RATE_LIMITED', 'RATE_LIMIT', 'slow'));
+  const api = new PortosApi(new Transport({ ...unkeyed, fetch: f.fetch, clock: fakeClock() }));
+  await assert.rejects(api.endpoints.endpointQuery(query), (e: unknown) => e instanceof ApiError && e.status === 429);
+  assert.equal(f.calls.length, 1);
 
-  const g = fakeFetch(() => apiError(503, 'U', 'SERVICE_UNAVAILABLE', 'down'));
-  const api2 = new PortosApi(new Transport({ ...base, fetch: g.fetch, clock: fakeClock() }));
-  await assert.rejects(api2.endpoints.endpointQuery(query), ApiError);
-  assert.equal(g.calls.length, 1);
+  const clock = fakeClock();
+  const g = fakeFetch(() => apiError(503, 'U', 'SERVICE_UNAVAILABLE', 'down'), () => json({ results: [] }));
+  const api2 = new PortosApi(new Transport({ ...base, fetch: g.fetch, clock }));
+  await api2.endpoints.endpointQuery(query);
+  assert.equal(g.calls.length, 2);
+  assert.equal(g.calls[0]!.headers.get('idempotency-key'), g.calls[1]!.headers.get('idempotency-key'));
+  assert.deepEqual(clock.sleeps, [250]);
 });
 
 test('gives up after maxRetries and when Retry-After exceeds the cap', async () => {
@@ -85,7 +88,7 @@ test('gives up after maxRetries and when Retry-After exceeds the cap', async () 
   assert.equal(g.calls.length, 1);
 });
 
-test('retries network errors only for idempotent requests', async () => {
+test('retries network errors only for idempotent or keyed requests', async () => {
   const boom = () => Promise.reject(new TypeError('fetch failed'));
   const f = fakeFetch(boom, () => json({ results: [] }));
   const api = new PortosApi(new Transport({ ...base, fetch: f.fetch, clock: fakeClock() }));
@@ -93,7 +96,7 @@ test('retries network errors only for idempotent requests', async () => {
   assert.equal(f.calls.length, 2);
 
   const g = fakeFetch(boom);
-  const api2 = new PortosApi(new Transport({ ...base, fetch: g.fetch, clock: fakeClock() }));
+  const api2 = new PortosApi(new Transport({ ...base, autoIdempotencyKey: false, fetch: g.fetch, clock: fakeClock() }));
   await assert.rejects(api2.endpoints.endpointQuery(query), TypeError);
   assert.equal(g.calls.length, 1);
 });

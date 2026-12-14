@@ -1,10 +1,12 @@
+import { requestIdOf } from './hooks.ts';
+
 /**
  * An API error response, decoded from the Port OS `Error` schema (`code`, `family`, `message`).
  * Branch on `code` or `family` (see the generated `ErrorCode` and `ErrorFamily` constants);
  * show `message`.
  */
 export class ApiError extends Error {
-  override readonly name = 'ApiError';
+  override readonly name: string = 'ApiError';
   /** HTTP status. */
   readonly status: number;
   /** The specific failure, e.g. `NOT_FOUND`; `HTTP_<status>` when the body was not a Port OS error. */
@@ -19,6 +21,10 @@ export class ApiError extends Error {
   readonly operationId: string;
   /** The decoded body (JSON when possible, else text). */
   readonly body: unknown;
+  /** The response headers, when there was a response. */
+  readonly headers: Headers | undefined;
+  /** The server's `X-Request-ID`: quote it in support requests. */
+  readonly requestId: string | undefined;
 
   constructor(init: {
     status: number;
@@ -29,6 +35,7 @@ export class ApiError extends Error {
     details?: { readonly [key: string]: unknown } | undefined;
     errors?: readonly unknown[] | undefined;
     body?: unknown;
+    headers?: Headers | undefined;
   }) {
     super(init.message);
     this.status = init.status;
@@ -38,10 +45,12 @@ export class ApiError extends Error {
     this.errors = init.errors;
     this.operationId = init.operationId;
     this.body = init.body;
+    this.headers = init.headers;
+    this.requestId = init.headers ? requestIdOf(init.headers) : undefined;
   }
 
   /** Decodes an error response body. Accepts the Port OS Error shape and OAuth `error` bodies. */
-  static from(status: number, statusText: string, text: string, operationId: string): ApiError {
+  static from(status: number, statusText: string, text: string, operationId: string, headers?: Headers): ApiError {
     let body: unknown = text;
     try {
       body = text === '' ? undefined : JSON.parse(text);
@@ -56,7 +65,7 @@ export class ApiError extends Error {
       str(o['message']) ?? str(o['error_description']) ?? (`${status} ${statusText}`.trim() || `HTTP ${status}`);
     const details = typeof o['details'] === 'object' && o['details'] !== null ? (o['details'] as Record<string, unknown>) : undefined;
     const errors = Array.isArray(o['errors']) ? (o['errors'] as unknown[]) : undefined;
-    return new ApiError({ status, code, family, message, operationId, details, errors, body });
+    return new ApiError({ status, code, family, message, operationId, details, errors, body, headers });
   }
 }
 

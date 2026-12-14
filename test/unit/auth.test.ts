@@ -31,6 +31,6 @@ test('refresh-token grant: one in-flight refresh, caches until expiry, rotates t
 
 test('a failed refresh surfaces the OAuth error as ApiError', async () => {
   const f = fakeFetch(() => json({ error: 'invalid_grant', error_description: 'refresh token revoked' }, 400));
-  const auth = new RefreshTokenAuth({ refreshToken: 'r', fetch: f.fetch, clock: fakeClock() });
+  const auth = new RefreshTokenAuth({ refreshToken: 'r', clientId: 'cli', fetch: f.fetch, clock: fakeClock() });
   await assert.rejects(auth.getToken(), (e: unknown) => e instanceof ApiError && e.code === 'invalid_grant' && e.message === 'refresh token revoked');
 });

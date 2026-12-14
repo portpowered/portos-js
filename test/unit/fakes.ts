@@ -49,3 +49,10 @@ export function fakeClock(start = 1_700_000_000_000): Clock & { sleeps: number[]
   };
   return c;
 }
+
+/** Splits a JWT into its decoded header and claims, the signing input and the signature bytes (no verification). */
+export function decodeJwt(jwt: string): { header: Record<string, unknown>; claims: Record<string, unknown>; input: string; signature: Buffer } {
+  const [h, c, s] = jwt.split('.') as [string, string, string];
+  const b64 = (x: string) => Buffer.from(x, 'base64url');
+  return { header: JSON.parse(b64(h).toString()), claims: JSON.parse(b64(c).toString()), input: `${h}.${c}`, signature: b64(s) };
+}
